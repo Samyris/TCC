@@ -1,0 +1,3 @@
+enum StatusPedido {
+    RECEBIDO, EM_PREPARO, PRONTO, ENTREGUE, PAGO
+}

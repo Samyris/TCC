@@ -1,0 +1,15 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\BancoApp.java,BancoApp,main/1[java.lang.String[]],false,4,4,6,0,6,2,7,20,0,5,1,7,0,0,0,1,0,0,5,5,5,2,1,0,0,0,16,9,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaPoupanca.java,ContaPoupanca,simularRendimento/1[int],false,15,0,1,1,0,1,2,4,0,1,1,2,0,0,0,0,0,1,1,1,1,2,0,0,0,0,15,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaPoupanca.java,ContaPoupanca,ContaPoupanca/1[Cliente],true,4,1,1,1,0,1,0,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaPoupanca.java,ContaPoupanca,sacar/1[double],false,7,0,0,0,0,2,0,7,2,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,5,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaCorrente.java,ContaCorrente,ContaCorrente/1[Cliente],true,2,1,1,1,0,1,0,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaCorrente.java,ContaCorrente,"transferir/2[double,Conta]",false,13,2,2,0,2,2,2,7,2,0,2,2,1,1,0,0,0,0,0,0,0,0,1,0,0,0,5,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\ContaCorrente.java,ContaCorrente,sacar/1[double],false,5,0,1,1,0,2,0,7,2,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,5,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Conta.java,Conta,sacar/1[double],false,14,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Conta.java,Conta,getSaldo/0,false,16,0,1,1,0,1,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Conta.java,Conta,getTitular/0,false,17,1,0,0,0,1,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Conta.java,Conta,Conta/1[Cliente],true,5,1,0,0,0,1,0,4,0,0,1,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Conta.java,Conta,depositar/1[double],false,10,0,2,2,0,2,0,3,0,0,1,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Cliente.java,Cliente,Cliente/1[java.lang.String],true,3,0,1,1,0,1,0,3,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\BANCO\Gemini\Cliente.java,Cliente,getNome/0,false,4,0,0,0,0,1,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,false

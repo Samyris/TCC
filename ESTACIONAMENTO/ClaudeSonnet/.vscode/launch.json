@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch ClaudeSonnet4_4 - SistemaEstacionamento",
+      "request": "launch",
+      "mainClass": "SistemaEstacionamento",
+      "projectName": "ClaudeSonnet4_4",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
