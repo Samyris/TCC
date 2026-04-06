@@ -8,11 +8,13 @@ public class Cartao implements Serializable {
     private String titulo;
     private String descricao;
     private LocalDate dataVencimento;
+    private LocalDate dataCriacao;
     
     public Cartao(String titulo, String descricao, LocalDate dataVencimento) {
         this.titulo = titulo;
         this.descricao = descricao;
         this.dataVencimento = dataVencimento;
+        this.dataCriacao = LocalDate.now();
     }
     
     // Getters e Setters
@@ -40,10 +42,21 @@ public class Cartao implements Serializable {
         this.dataVencimento = dataVencimento;
     }
     
+    public LocalDate getDataCriacao() {
+        return dataCriacao;
+    }
+    
     @Override
     public String toString() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return String.format("  Título: %s\n  Descrição: %s\n  Vence em: %s",
-            titulo, descricao, dataVencimento.format(formatter));
+        return String.format("📌 %s\n   Descrição: %s\n   Vencimento: %s\n   Criado: %s",
+            titulo, descricao, 
+            dataVencimento.format(formatter),
+            dataCriacao.format(formatter));
+    }
+    
+    public String toResumo() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return String.format("%s (Vence: %s)", titulo, dataVencimento.format(formatter));
     }
 }

@@ -1,48 +1,34 @@
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Transacao {
+public abstract class Transacao {
+    private static int contadorId = 1;
+    private int id;
     private double valor;
     private LocalDate data;
     private String categoria;
-
+    
     public Transacao(double valor, LocalDate data, String categoria) {
+        this.id = contadorId++;
         this.valor = valor;
         this.data = data;
         this.categoria = categoria;
     }
-
-    public double getValor() {
-        return valor;
-    }
-
-    public void setValor(double valor) {
-        this.valor = valor;
-    }
-
-    public LocalDate getData() {
-        return data;
-    }
-
-    public String getDataFormatada() {
-        return data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-    }
-
-    public void setData(LocalDate data) {
-        this.data = data;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
+    
+    public int getId() { return id; }
+    public double getValor() { return valor; }
+    public void setValor(double valor) { this.valor = valor; }
+    public LocalDate getData() { return data; }
+    public void setData(LocalDate data) { this.data = data; }
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+    
+    public abstract String getTipo();
+    
     @Override
     public String toString() {
-        return String.format("R$ %.2f | %s | %s", valor, getDataFormatada(), categoria);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return String.format("ID: %d | %s | R$ %.2f | Data: %s | Categoria: %s",
+                id, getTipo(), valor, data.format(formatter), categoria);
     }
 }

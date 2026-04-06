@@ -1,39 +1,62 @@
-import java.util.ArrayList;
-import java.util.Scanner;
 
-public class Estacionamento {
+import java.util.HashMap;
+import java.util.Map;
 
-    private int totalVagas;
-    private ArrayList<String> veiculos;
+class Estacionamento {
+    private int capacidade;
+    private Map<String, Veiculo> vagas;
 
-    public Estacionamento() {
-        veiculos = new ArrayList<>();
+    public Estacionamento(int capacidade) {
+        this.capacidade = capacidade;
+        this.vagas = new HashMap<>();
     }
 
-    public void cadastrarVagas(int quantidade) {
-        totalVagas = quantidade;
-        System.out.println("Total de vagas cadastradas: " + totalVagas);
-    }
-
-    public void estacionarVeiculo(String placa) {
-        if (veiculos.size() < totalVagas) {
-            veiculos.add(placa);
-            System.out.println("Veículo " + placa + " estacionado com sucesso.");
-        } else {
-            System.out.println("Estacionamento lotado!");
+    // Estacionar veículo
+    public void estacionar(Veiculo veiculo) {
+        if (vagas.size() >= capacidade) {
+            System.out.println("❌ Estacionamento lotado!");
+            return;
         }
-    }
 
-    public void removerVeiculo(String placa) {
-        if (veiculos.remove(placa)) {
-            System.out.println("Veículo " + placa + " removido.");
-        } else {
-            System.out.println("Veículo não encontrado.");
+        if (vagas.containsKey(veiculo.getPlaca())) {
+            System.out.println("⚠️ Veículo já está estacionado!");
+            return;
         }
+
+        vagas.put(veiculo.getPlaca(), veiculo);
+        System.out.println("✅ Veículo estacionado com sucesso!");
     }
 
-    public void vagasDisponiveis() {
-        int vagasLivres = totalVagas - veiculos.size();
-        System.out.println("Vagas disponíveis: " + vagasLivres);
+    // Remover veículo
+    public void remover(String placa) {
+        if (!vagas.containsKey(placa)) {
+            System.out.println("❌ Veículo não encontrado!");
+            return;
+        }
+
+        vagas.remove(placa);
+        System.out.println("✅ Veículo removido com sucesso!");
+    }
+
+    // Verificar vagas disponíveis
+    public int vagasDisponiveis() {
+        return capacidade - vagas.size();
+    }
+
+    // Exibir status
+    public void exibirStatus() {
+        System.out.println("\n📊 STATUS DO ESTACIONAMENTO");
+        System.out.println("Capacidade total: " + capacidade);
+        System.out.println("Ocupadas: " + vagas.size());
+        System.out.println("Disponíveis: " + vagasDisponiveis());
+
+        if (vagas.isEmpty()) {
+            System.out.println("Nenhum veículo estacionado.");
+        } else {
+            System.out.println("\n🚗 Veículos estacionados:");
+            for (Veiculo v : vagas.values()) {
+                System.out.println(v);
+            }
+        }
     }
 }

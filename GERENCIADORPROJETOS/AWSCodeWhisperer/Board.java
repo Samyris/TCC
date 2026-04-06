@@ -6,7 +6,7 @@ public class Board {
     private int id;
     private String name;
     private String description;
-    private List<TaskList> lists = new ArrayList<>();
+    private List<BoardList> lists = new ArrayList<>();
 
     public Board(String name, String description) {
         this.id = counter++;
@@ -19,7 +19,7 @@ public class Board {
     public void setName(String name) { this.name = name; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-    public List<TaskList> getLists() { return lists; }
+    public List<BoardList> getLists() { return lists; }
 
     @Override
     public String toString() {

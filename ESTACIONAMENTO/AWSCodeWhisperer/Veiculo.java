@@ -7,16 +7,11 @@ public class Veiculo {
         this.modelo = modelo;
     }
 
-    public String getPlaca() {
-        return placa;
-    }
-
-    public String getModelo() {
-        return modelo;
-    }
+    public String getPlaca() { return placa; }
+    public String getModelo() { return modelo; }
 
     @Override
     public String toString() {
-        return "Placa: " + placa + ", Modelo: " + modelo;
+        return modelo + " [" + placa + "]";
     }
 }

@@ -15,6 +15,7 @@ public class Quadro implements Serializable {
         this.listas = new ArrayList<>();
     }
     
+    // Getters e Setters
     public String getNome() {
         return nome;
     }
@@ -35,6 +36,7 @@ public class Quadro implements Serializable {
         return listas;
     }
     
+    // Métodos para listas
     public void adicionarLista(Lista lista) {
         listas.add(lista);
     }
@@ -60,21 +62,36 @@ public class Quadro implements Serializable {
         }
     }
     
-    public void moverCartaoEntreListas(int indiceListaOrigem, int indiceCartao, 
-                                       int indiceListaDestino) {
-        if (indiceListaOrigem >= 0 && indiceListaOrigem < listas.size() &&
-            indiceListaDestino >= 0 && indiceListaDestino < listas.size()) {
-            
-            Cartao cartao = listas.get(indiceListaOrigem).getCartao(indiceCartao);
-            if (cartao != null) {
-                listas.get(indiceListaOrigem).removerCartao(indiceCartao);
-                listas.get(indiceListaDestino).adicionarCartao(cartao);
+    public void exibirListas() {
+        if (listas.isEmpty()) {
+            System.out.println("📭 Nenhuma lista neste quadro");
+        } else {
+            for (int i = 0; i < listas.size(); i++) {
+                System.out.printf("[%d] %s\n", i + 1, listas.get(i).toString());
             }
         }
     }
     
+    public void exibirQuadroCompleto() {
+        System.out.println("\n" + "=".repeat(60));
+        System.out.printf("📊 QUADRO: %s\n", nome);
+        System.out.printf("📝 Descrição: %s\n", descricao);
+        System.out.println("=".repeat(60));
+        
+        if (listas.isEmpty()) {
+            System.out.println("Nenhuma lista criada ainda.");
+        } else {
+            for (int i = 0; i < listas.size(); i++) {
+                Lista lista = listas.get(i);
+                System.out.printf("\n[%d] %s\n", i + 1, lista.toString());
+                lista.exibirCartoes();
+            }
+        }
+        System.out.println("=".repeat(60));
+    }
+    
     @Override
     public String toString() {
-        return String.format("Quadro: %s - %s", nome, descricao);
+        return String.format("📁 %s - %s (%d listas)", nome, descricao, listas.size());
     }
 }

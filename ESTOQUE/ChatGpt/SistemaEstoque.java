@@ -1,312 +1,212 @@
-
-import java.util.ArrayList;
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.Collection;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+import java.util.UUID;
+
+// ===================== ENTIDADES =====================
+
+class Produto {
+    private UUID id;
+    private String nome;
+    private String descricao;
+    private double preco;
+
+    public Produto(String nome, String descricao, double preco) {
+        this.id = UUID.randomUUID();
+        this.nome = nome;
+        this.descricao = descricao;
+        this.preco = preco;
+    }
+
+    public UUID getId() { return id; }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
+    public double getPreco() { return preco; }
+    public void setPreco(double preco) { this.preco = preco; }
+
+    @Override
+    public String toString() {
+        return nome + " (R$" + preco + ")";
+    }
+}
+
+class Armazem {
+    private UUID id;
+    private String nome;
+    private String localizacao;
+    private Map<UUID, Integer> estoque = new HashMap<>();
+
+    public Armazem(String nome, String localizacao) {
+        this.id = UUID.randomUUID();
+        this.nome = nome;
+        this.localizacao = localizacao;
+    }
+
+    public UUID getId() { return id; }
+    public String getNome() { return nome; }
+    public String getLocalizacao() { return localizacao; }
+
+    public void setNome(String nome) { this.nome = nome; }
+    public void setLocalizacao(String localizacao) { this.localizacao = localizacao; }
+
+    public void adicionarProduto(UUID produtoId, int quantidade) {
+        estoque.put(produtoId, estoque.getOrDefault(produtoId, 0) + quantidade);
+    }
+
+    public void removerProduto(UUID produtoId, int quantidade) {
+        int atual = estoque.getOrDefault(produtoId, 0);
+        if (quantidade > atual) {
+            throw new RuntimeException("Estoque insuficiente");
+        }
+        estoque.put(produtoId, atual - quantidade);
+    }
+
+    public int getQuantidade(UUID produtoId) {
+        return estoque.getOrDefault(produtoId, 0);
+    }
+
+    public Map<UUID, Integer> getEstoque() {
+        return estoque;
+    }
+
+    @Override
+    public String toString() {
+        return nome + " - " + localizacao;
+    }
+}
+
+// ===================== SERVIÇOS =====================
+
+class ProdutoService {
+    private Map<UUID, Produto> produtos = new HashMap<>();
+
+    public Produto criar(String nome, String descricao, double preco) {
+        Produto p = new Produto(nome, descricao, preco);
+        produtos.put(p.getId(), p);
+        return p;
+    }
+
+    public Collection<Produto> listar() {
+        return produtos.values();
+    }
+
+    public Produto buscar(UUID id) {
+        return produtos.get(id);
+    }
+
+    public void atualizar(UUID id, String nome, String descricao, double preco) {
+        Produto p = buscar(id);
+        if (p != null) {
+            p.setNome(nome);
+            p.setDescricao(descricao);
+            p.setPreco(preco);
+        }
+    }
+
+    public void deletar(UUID id) {
+        produtos.remove(id);
+    }
+}
+
+class ArmazemService {
+    private Map<UUID, Armazem> armazens = new HashMap<>();
+
+    public Armazem criar(String nome, String localizacao) {
+        Armazem a = new Armazem(nome, localizacao);
+        armazens.put(a.getId(), a);
+        return a;
+    }
+
+    public Collection<Armazem> listar() {
+        return armazens.values();
+    }
+
+    public Armazem buscar(UUID id) {
+        return armazens.get(id);
+    }
+
+    public void atualizar(UUID id, String nome, String localizacao) {
+        Armazem a = buscar(id);
+        if (a != null) {
+            a.setNome(nome);
+            a.setLocalizacao(localizacao);
+        }
+    }
+
+    public void deletar(UUID id) {
+        armazens.remove(id);
+    }
+}
+
+class EstoqueService {
+
+    public void entrada(Armazem armazem, UUID produtoId, int quantidade) {
+        armazem.adicionarProduto(produtoId, quantidade);
+        System.out.println("Entrada registrada em " + LocalDate.now());
+    }
+
+    public void saida(Armazem armazem, UUID produtoId, int quantidade) {
+        armazem.removerProduto(produtoId, quantidade);
+        System.out.println("Saída registrada em " + LocalDate.now());
+    }
+
+    public void transferir(Armazem origem, Armazem destino, UUID produtoId, int quantidade) {
+        origem.removerProduto(produtoId, quantidade);
+        destino.adicionarProduto(produtoId, quantidade);
+        System.out.println("Transferência realizada em " + LocalDate.now());
+    }
+}
+
+// ===================== MAIN =====================
 
 public class SistemaEstoque {
 
-    // ===================== CLASSES =====================
-
-    static class Produto {
-        int id;
-        String nome;
-        String descricao;
-        double preco;
-
-        public Produto(int id, String nome, String descricao, double preco) {
-            this.id = id;
-            this.nome = nome;
-            this.descricao = descricao;
-            this.preco = preco;
-        }
-
-        @Override
-        public String toString() {
-            return "ID: " + id + " | Nome: " + nome + " | Preço: " + preco;
-        }
-    }
-
-    static class Armazem {
-        int id;
-        String nome;
-        String localizacao;
-        Map<Integer, Integer> estoque = new HashMap<>();
-
-        public Armazem(int id, String nome, String localizacao) {
-            this.id = id;
-            this.nome = nome;
-            this.localizacao = localizacao;
-        }
-
-        @Override
-        public String toString() {
-            return "ID: " + id + " | Nome: " + nome + " | Local: " + localizacao;
-        }
-    }
-
-    static class Movimentacao {
-        String tipo;
-        int produtoId;
-        int quantidade;
-        Date data;
-
-        public Movimentacao(String tipo, int produtoId, int quantidade) {
-            this.tipo = tipo;
-            this.produtoId = produtoId;
-            this.quantidade = quantidade;
-            this.data = new Date();
-        }
-    }
-
-    // ===================== DADOS =====================
-
-    static Map<Integer, Produto> produtos = new HashMap<>();
-    static Map<Integer, Armazem> armazens = new HashMap<>();
-    static List<Movimentacao> historico = new ArrayList<>();
-
-    static int produtoIdCounter = 1;
-    static int armazemIdCounter = 1;
-
-    static Scanner scanner = new Scanner(System.in);
-
-    // ===================== MENU =====================
-
     public static void main(String[] args) {
-        while (true) {
-            System.out.println("\n=== SISTEMA DE ESTOQUE ===");
-            System.out.println("1 - Gerenciar Armazéns");
-            System.out.println("2 - Gerenciar Produtos");
-            System.out.println("3 - Movimentações");
-            System.out.println("0 - Sair");
 
-            int opcao = scanner.nextInt();
+        ProdutoService produtoService = new ProdutoService();
+        ArmazemService armazemService = new ArmazemService();
+        EstoqueService estoqueService = new EstoqueService();
 
-            switch (opcao) {
-                case 1 -> menuArmazem();
-                case 2 -> menuProduto();
-                case 3 -> menuMovimentacao();
-                case 0 -> System.exit(0);
-            }
+        // Criar produtos
+        Produto p1 = produtoService.criar("Notebook", "Dell i5", 3500);
+        Produto p2 = produtoService.criar("Mouse", "Logitech", 150);
+
+        // Criar armazéns
+        Armazem a1 = armazemService.criar("Central", "BH");
+        Armazem a2 = armazemService.criar("Filial", "SP");
+
+        // Entrada
+        estoqueService.entrada(a1, p1.getId(), 10);
+        estoqueService.entrada(a1, p2.getId(), 50);
+
+        // Saída
+        estoqueService.saida(a1, p2.getId(), 5);
+
+        // Transferência
+        estoqueService.transferir(a1, a2, p1.getId(), 3);
+
+        // Visualização
+        System.out.println("\n=== ARMAZÉNS ===");
+        for (Armazem a : armazemService.listar()) {
+            System.out.println(a);
         }
-    }
 
-    // ===================== ARMAZÉNS =====================
-
-    static void menuArmazem() {
-        System.out.println("\n1 - Criar");
-        System.out.println("2 - Listar");
-        System.out.println("3 - Atualizar");
-        System.out.println("4 - Excluir");
-
-        int op = scanner.nextInt();
-        scanner.nextLine();
-
-        switch (op) {
-            case 1 -> criarArmazem();
-            case 2 -> listarArmazens();
-            case 3 -> atualizarArmazem();
-            case 4 -> excluirArmazem();
+        System.out.println("\n=== PRODUTOS ===");
+        for (Produto p : produtoService.listar()) {
+            System.out.println(p);
         }
+
+        System.out.println("\n=== ESTOQUE ARMAZÉM CENTRAL ===");
+        a1.getEstoque().forEach((id, qtd) ->
+                System.out.println(produtoService.buscar(id).getNome() + ": " + qtd)
+        );
+
+        System.out.println("\n=== ESTOQUE ARMAZÉM FILIAL ===");
+        a2.getEstoque().forEach((id, qtd) ->
+                System.out.println(produtoService.buscar(id).getNome() + ": " + qtd)
+        );
     }
-
-    static void criarArmazem() {
-        System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-
-        System.out.print("Localização: ");
-        String loc = scanner.nextLine();
-
-        Armazem a = new Armazem(armazemIdCounter++, nome, loc);
-        armazens.put(a.id, a);
-
-        System.out.println("Armazém criado!");
-    }
-
-    static void listarArmazens() {
-        armazens.values().forEach(System.out::println);
-    }
-
-    static void atualizarArmazem() {
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
-        scanner.nextLine();
-
-        Armazem a = armazens.get(id);
-        if (a != null) {
-            System.out.print("Novo nome: ");
-            a.nome = scanner.nextLine();
-
-            System.out.print("Nova localização: ");
-            a.localizacao = scanner.nextLine();
-
-            System.out.println("Atualizado!");
-        }
-    }
-
-    static void excluirArmazem() {
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
-        armazens.remove(id);
-        System.out.println("Removido!");
-    }
-
-    // ===================== PRODUTOS =====================
-
-    static void menuProduto() {
-        System.out.println("\n1 - Criar");
-        System.out.println("2 - Listar");
-        System.out.println("3 - Atualizar");
-        System.out.println("4 - Excluir");
-
-        int op = scanner.nextInt();
-        scanner.nextLine();
-
-        switch (op) {
-            case 1 -> criarProduto();
-            case 2 -> listarProdutos();
-            case 3 -> atualizarProduto();
-            case 4 -> excluirProduto();
-        }
-    }
-
-    static void criarProduto() {
-        System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-
-        System.out.print("Descrição: ");
-        String desc = scanner.nextLine();
-
-        System.out.print("Preço: ");
-        double preco = scanner.nextDouble();
-
-        Produto p = new Produto(produtoIdCounter++, nome, desc, preco);
-        produtos.put(p.id, p);
-
-        System.out.println("Produto criado!");
-    }
-
-    static void listarProdutos() {
-        produtos.values().forEach(System.out::println);
-    }
-
-    static void atualizarProduto() {
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
-        scanner.nextLine();
-
-        Produto p = produtos.get(id);
-        if (p != null) {
-            System.out.print("Novo nome: ");
-            p.nome = scanner.nextLine();
-
-            System.out.print("Nova descrição: ");
-            p.descricao = scanner.nextLine();
-
-            System.out.print("Novo preço: ");
-            p.preco = scanner.nextDouble();
-
-            System.out.println("Atualizado!");
-        }
-    }
-
-    static void excluirProduto() {
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
-        produtos.remove(id);
-        System.out.println("Removido!");
-    }
-
-    // ===================== MOVIMENTAÇÕES =====================
-
-    static void menuMovimentacao() {
-        System.out.println("\n1 - Entrada");
-        System.out.println("2 - Saída");
-        System.out.println("3 - Transferência");
-
-        int op = scanner.nextInt();
-
-        switch (op) {
-            case 1 -> entradaProduto();
-            case 2 -> saidaProduto();
-            case 3 -> transferenciaProduto();
-        }
-    }
-
-    static void entradaProduto() {
-        System.out.print("ID Armazém: ");
-        int armazemId = scanner.nextInt();
-
-        System.out.print("ID Produto: ");
-        int produtoId = scanner.nextInt();
-
-        System.out.print("Quantidade: ");
-        int qtd = scanner.nextInt();
-
-        Armazem a = armazens.get(armazemId);
-        if (a != null) {
-            a.estoque.put(produtoId,
-                    a.estoque.getOrDefault(produtoId, 0) + qtd);
-
-            historico.add(new Movimentacao("ENTRADA", produtoId, qtd));
-            System.out.println("Entrada registrada!");
-        }
-    }
-
-    static void saidaProduto() {
-        System.out.print("ID Armazém: ");
-        int armazemId = scanner.nextInt();
-
-        System.out.print("ID Produto: ");
-        int produtoId = scanner.nextInt();
-
-        System.out.print("Quantidade: ");
-        int qtd = scanner.nextInt();
-
-        Armazem a = armazens.get(armazemId);
-        if (a != null && a.estoque.getOrDefault(produtoId, 0) >= qtd) {
-            a.estoque.put(produtoId,
-                    a.estoque.get(produtoId) - qtd);
-
-            historico.add(new Movimentacao("SAIDA", produtoId, qtd));
-            System.out.println("Saída registrada!");
-        } else {
-            System.out.println("Estoque insuficiente!");
-        }
-    }
-
-    static void transferenciaProduto() {
-        System.out.print("Armazém Origem: ");
-        int origemId = scanner.nextInt();
-
-        System.out.print("Armazém Destino: ");
-        int destinoId = scanner.nextInt();
-
-        System.out.print("ID Produto: ");
-        int produtoId = scanner.nextInt();
-
-        System.out.print("Quantidade: ");
-        int qtd = scanner.nextInt();
-
-        Armazem origem = armazens.get(origemId);
-        Armazem destino = armazens.get(destinoId);
-
-        if (origem != null && destino != null &&
-                origem.estoque.getOrDefault(produtoId, 0) >= qtd) {
-
-            origem.estoque.put(produtoId,
-                    origem.estoque.get(produtoId) - qtd);
-
-            destino.estoque.put(produtoId,
-                    destino.estoque.getOrDefault(produtoId, 0) + qtd);
-
-            historico.add(new Movimentacao("TRANSFERENCIA", produtoId, qtd));
-
-            System.out.println("Transferência realizada!");
-        } else {
-            System.out.println("Erro na transferência!");
-        }
-    }
-} 
+}

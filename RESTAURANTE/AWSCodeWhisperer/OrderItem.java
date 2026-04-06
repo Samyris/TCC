@@ -1,19 +1,18 @@
 public class OrderItem {
-    private Food food;
+    private FoodItem foodItem;
     private int quantity;
 
-    public OrderItem(Food food, int quantity) {
-        this.food = food;
+    public OrderItem(FoodItem foodItem, int quantity) {
+        this.foodItem = foodItem;
         this.quantity = quantity;
     }
 
-    public Food getFood() { return food; }
+    public FoodItem getFoodItem() { return foodItem; }
     public int getQuantity() { return quantity; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
-    public double getSubtotal() { return food.getPrice() * quantity; }
+    public double getSubtotal() { return foodItem.getPrice() * quantity; }
 
     @Override
     public String toString() {
-        return String.format("  %-20s x%d  R$ %.2f", food.getName(), quantity, getSubtotal());
+        return String.format("  %s x%d = R$ %.2f", foodItem.getName(), quantity, getSubtotal());
     }
 }

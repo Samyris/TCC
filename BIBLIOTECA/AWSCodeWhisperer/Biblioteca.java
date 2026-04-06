@@ -1,52 +1,63 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Biblioteca {
     private List<Livro> livros = new ArrayList<>();
     private List<Usuario> usuarios = new ArrayList<>();
     private List<Emprestimo> emprestimos = new ArrayList<>();
 
-    public void cadastrarLivro(Livro livro) {
-        livros.add(livro);
-        System.out.println("Livro cadastrado: " + livro);
+    // Livros
+    public boolean cadastrarLivro(String isbn, String titulo, String autor) {
+        if (livros.stream().anyMatch(l -> l.getIsbn().equals(isbn))) return false;
+        livros.add(new Livro(isbn, titulo, autor));
+        return true;
     }
 
-    public void deletarLivro(String isbn) {
-        boolean removido = livros.removeIf(l -> l.getIsbn().equals(isbn));
-        System.out.println(removido ? "Livro removido: ISBN " + isbn : "Livro não encontrado: ISBN " + isbn);
+    public boolean deletarLivro(String isbn) {
+        return livros.removeIf(l -> l.getIsbn().equals(isbn) && l.isDisponivel());
     }
 
-    public void cadastrarUsuario(Usuario usuario) {
-        boolean existe = usuarios.stream().anyMatch(u -> u.getCpf().equals(usuario.getCpf()));
-        if (existe) {
-            System.out.println("Usuário já cadastrado: " + usuario.getCpf());
-            return;
-        }
-        usuarios.add(usuario);
-        System.out.println("Usuário cadastrado: " + usuario);
+    public List<Livro> listarLivros() { return livros; }
+
+    // Usuários
+    public boolean cadastrarUsuario(String cpf, String nome) {
+        if (usuarios.stream().anyMatch(u -> u.getCpf().equals(cpf))) return false;
+        usuarios.add(new Usuario(cpf, nome));
+        return true;
     }
 
-    public void realizarEmprestimo(String cpf, String isbn) {
-        Usuario usuario = usuarios.stream().filter(u -> u.getCpf().equals(cpf)).findFirst().orElse(null);
-        Livro livro = livros.stream().filter(l -> l.getIsbn().equals(isbn) && l.isDisponivel()).findFirst().orElse(null);
+    public List<Usuario> listarUsuarios() { return usuarios; }
 
-        if (usuario == null) { System.out.println("Usuário não encontrado: " + cpf); return; }
-        if (livro == null) { System.out.println("Livro indisponível ou não encontrado: " + isbn); return; }
+    // Empréstimos
+    public String realizarEmprestimo(String cpf, String isbn) {
+        Optional<Usuario> usuario = usuarios.stream().filter(u -> u.getCpf().equals(cpf)).findFirst();
+        Optional<Livro> livro = livros.stream().filter(l -> l.getIsbn().equals(isbn)).findFirst();
 
-        Emprestimo e = new Emprestimo(usuario, livro);
-        emprestimos.add(e);
-        System.out.println("Empréstimo realizado: " + e);
+        if (usuario.isEmpty()) return "Usuário não encontrado.";
+        if (livro.isEmpty()) return "Livro não encontrado.";
+        if (!livro.get().isDisponivel()) return "Livro indisponível.";
+
+        livro.get().setDisponivel(false);
+        emprestimos.add(new Emprestimo(usuario.get(), livro.get()));
+        return "Empréstimo realizado com sucesso!";
     }
 
-    public void finalizarEmprestimo(String isbn) {
-        Emprestimo emprestimo = emprestimos.stream()
-                .filter(e -> e.isAtivo() && e.getLivro().getIsbn().equals(isbn))
-                .findFirst().orElse(null);
+    public String finalizarEmprestimo(String cpf, String isbn) {
+        Optional<Emprestimo> emp = emprestimos.stream()
+                .filter(e -> e.getUsuario().getCpf().equals(cpf)
+                        && e.getLivro().getIsbn().equals(isbn)
+                        && !e.isFinalizado())
+                .findFirst();
 
-        if (emprestimo == null) { System.out.println("Empréstimo ativo não encontrado para ISBN: " + isbn); return; }
+        if (emp.isEmpty()) return "Empréstimo ativo não encontrado.";
 
-        double multa = emprestimo.finalizar();
-        System.out.println("Devolução registrada: " + emprestimo);
-        System.out.println(multa > 0 ? "Multa por atraso: R$ " + multa : "Sem multa.");
+        double multa = emp.get().finalizar();
+        emp.get().getLivro().setDisponivel(true);
+        return multa > 0
+                ? String.format("Livro devolvido com atraso. Multa: R$ %.2f", multa)
+                : "Livro devolvido no prazo. Sem multa!";
     }
+
+    public List<Emprestimo> listarEmprestimos() { return emprestimos; }
 }

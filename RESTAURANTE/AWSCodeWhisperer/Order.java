@@ -5,44 +5,49 @@ import java.util.List;
 
 public class Order {
     private static int counter = 1;
-    private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-
     private int id;
-    private int tableNumber;
+    private String customerName;
     private List<OrderItem> items = new ArrayList<>();
-    private OrderStatus status;
-    private LocalDateTime createdAt;
+    private OrderStatus status = OrderStatus.PENDING;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-    public Order(int tableNumber) {
+    public Order(String customerName) {
         this.id = counter++;
-        this.tableNumber = tableNumber;
-        this.status = OrderStatus.ABERTO;
-        this.createdAt = LocalDateTime.now();
+        this.customerName = customerName;
     }
 
-    public int getId() { return id; }
-    public int getTableNumber() { return tableNumber; }
-    public List<OrderItem> getItems() { return items; }
-    public OrderStatus getStatus() { return status; }
-    public void setStatus(OrderStatus status) { this.status = status; }
+    public void addItem(FoodItem food, int qty) {
+        items.add(new OrderItem(food, qty));
+    }
 
     public double getTotal() {
         return items.stream().mapToDouble(OrderItem::getSubtotal).sum();
     }
 
-    public void addItem(Food food, int quantity) {
-        items.stream()
-             .filter(i -> i.getFood().getId() == food.getId())
-             .findFirst()
-             .ifPresentOrElse(
-                 i -> i.setQuantity(i.getQuantity() + quantity),
-                 () -> items.add(new OrderItem(food, quantity))
-             );
+    public int getId() { return id; }
+    public String getCustomerName() { return customerName; }
+    public List<OrderItem> getItems() { return items; }
+    public OrderStatus getStatus() { return status; }
+    public void setStatus(OrderStatus status) { this.status = status; }
+
+    public String getSummary() {
+        return String.format("Pedido #%d | Cliente: %s | Status: %s | Total: R$ %.2f",
+                id, customerName, status, getTotal());
     }
 
-    @Override
-    public String toString() {
-        return String.format("Pedido #%d | Mesa %d | Status: %-18s | Total: R$ %.2f | %s",
-                id, tableNumber, status, getTotal(), createdAt.format(FMT));
+    public String getReceipt() {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        StringBuilder sb = new StringBuilder();
+        sb.append("========== RECIBO ==========\n");
+        sb.append("Pedido #").append(id).append("\n");
+        sb.append("Cliente: ").append(customerName).append("\n");
+        sb.append("Data: ").append(createdAt.format(fmt)).append("\n");
+        sb.append("----------------------------\n");
+        items.forEach(i -> sb.append(i).append("\n"));
+        sb.append("----------------------------\n");
+        sb.append(String.format("TOTAL: R$ %.2f%n", getTotal()));
+        sb.append("Status: ").append(status).append("\n");
+        sb.append("============================");
+        return sb.toString();
     }
 }

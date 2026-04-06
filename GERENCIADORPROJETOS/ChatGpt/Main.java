@@ -1,220 +1,181 @@
+import java.time.LocalDate;
 import java.util.*;
 
-// ======================= MODELS =======================
-
+// ===== ENTIDADES =====
 class Card {
+    private UUID id;
     private String title;
     private String description;
-    private Date dueDate;
+    private LocalDate dueDate;
 
-    public Card(String title, String description, Date dueDate) {
+    public Card(String title, String description, LocalDate dueDate) {
+        this.id = UUID.randomUUID();
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
     }
 
-    public void update(String title, String description, Date dueDate) {
-        this.title = title;
-        this.description = description;
-        this.dueDate = dueDate;
-    }
+    public UUID getId() { return id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
 
-    public String getTitle() {
-        return title;
-    }
-
+    @Override
     public String toString() {
-        return "Card: " + title + " | Desc: " + description + " | Due: " + dueDate;
+        return "Card{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", dueDate=" + dueDate +
+                '}';
     }
 }
 
 class TaskList {
+    private UUID id;
     private String name;
     private List<Card> cards = new ArrayList<>();
 
     public TaskList(String name) {
+        this.id = UUID.randomUUID();
         this.name = name;
     }
+
+    public UUID getId() { return id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public List<Card> getCards() { return cards; }
 
     public void addCard(Card card) {
         cards.add(card);
     }
 
-    public void removeCard(String title) {
-        cards.removeIf(c -> c.getTitle().equalsIgnoreCase(title));
+    public void removeCard(UUID cardId) {
+        cards.removeIf(c -> c.getId().equals(cardId));
     }
 
-    public Card getCard(String title) {
-        for (Card c : cards) {
-            if (c.getTitle().equalsIgnoreCase(title)) {
-                return c;
-            }
-        }
-        return null;
+    public Card findCard(UUID id) {
+        return cards.stream().filter(c -> c.getId().equals(id)).findFirst().orElse(null);
     }
 
-    public List<Card> getCards() {
-        return cards;
-    }
-
-    public void update(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return name;
-    }
-
+    @Override
     public String toString() {
-        return "List: " + name;
+        return "List{" + "id=" + id + ", name='" + name + '\'' + '}';
     }
 }
 
 class Board {
+    private UUID id;
     private String name;
     private String description;
     private List<TaskList> lists = new ArrayList<>();
 
     public Board(String name, String description) {
+        this.id = UUID.randomUUID();
         this.name = name;
         this.description = description;
     }
+
+    public UUID getId() { return id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public List<TaskList> getLists() { return lists; }
 
     public void addList(TaskList list) {
         lists.add(list);
     }
 
-    public void removeList(String name) {
-        lists.removeIf(l -> l.getName().equalsIgnoreCase(name));
+    public void removeList(UUID listId) {
+        lists.removeIf(l -> l.getId().equals(listId));
     }
 
-    public TaskList getList(String name) {
-        for (TaskList l : lists) {
-            if (l.getName().equalsIgnoreCase(name)) {
-                return l;
-            }
-        }
-        return null;
+    public TaskList findList(UUID id) {
+        return lists.stream().filter(l -> l.getId().equals(id)).findFirst().orElse(null);
     }
 
-    public List<TaskList> getLists() {
-        return lists;
-    }
-
-    public void update(String name, String description) {
-        this.name = name;
-        this.description = description;
-    }
-
-    public String getName() {
-        return name;
-    }
-
+    @Override
     public String toString() {
-        return "Board: " + name + " | Desc: " + description;
+        return "Board{" + "id=" + id + ", name='" + name + '\'' + '}';
     }
 }
 
-// ======================= SERVICE =======================
-
-class ProjectManager {
+// ===== SERVICE =====
+class ProjectService {
     private List<Board> boards = new ArrayList<>();
 
-    // Board CRUD
-    public void createBoard(String name, String description) {
-        boards.add(new Board(name, description));
+    // BOARD
+    public Board createBoard(String name, String description) {
+        Board board = new Board(name, description);
+        boards.add(board);
+        return board;
     }
 
-    public void deleteBoard(String name) {
-        boards.removeIf(b -> b.getName().equalsIgnoreCase(name));
+    public List<Board> getBoards() { return boards; }
+
+    public void deleteBoard(UUID id) {
+        boards.removeIf(b -> b.getId().equals(id));
     }
 
-    public Board getBoard(String name) {
-        for (Board b : boards) {
-            if (b.getName().equalsIgnoreCase(name)) {
-                return b;
-            }
-        }
-        return null;
+    public Board findBoard(UUID id) {
+        return boards.stream().filter(b -> b.getId().equals(id)).findFirst().orElse(null);
     }
 
-    public List<Board> getBoards() {
-        return boards;
+    // LIST
+    public TaskList createList(UUID boardId, String name) {
+        Board board = findBoard(boardId);
+        if (board == null) throw new RuntimeException("Board not found");
+        TaskList list = new TaskList(name);
+        board.addList(list);
+        return list;
     }
 
-    // Move Card
-    public void moveCard(Board board, String fromList, String toList, String cardTitle) {
-        TaskList source = board.getList(fromList);
-        TaskList target = board.getList(toList);
+    // CARD
+    public Card createCard(UUID boardId, UUID listId, String title, String desc, LocalDate date) {
+        TaskList list = findBoard(boardId).findList(listId);
+        Card card = new Card(title, desc, date);
+        list.addCard(card);
+        return card;
+    }
 
-        if (source == null || target == null) return;
+    public void moveCard(UUID boardId, UUID fromListId, UUID toListId, UUID cardId) {
+        Board board = findBoard(boardId);
+        TaskList from = board.findList(fromListId);
+        TaskList to = board.findList(toListId);
 
-        Card card = source.getCard(cardTitle);
+        Card card = from.findCard(cardId);
         if (card != null) {
-            source.removeCard(cardTitle);
-            target.addCard(card);
+            from.removeCard(cardId);
+            to.addCard(card);
         }
     }
 }
 
-// ======================= MAIN =======================
-
+// ===== MAIN (TESTE) =====
 public class Main {
     public static void main(String[] args) {
-        ProjectManager manager = new ProjectManager();
+        ProjectService service = new ProjectService();
 
-        // Criar Board
-        manager.createBoard("Projeto A", "Sistema de gerenciamento");
-        Board board = manager.getBoard("Projeto A");
+        Board board = service.createBoard("Projeto X", "Sistema estilo Trello");
 
-        // Criar Listas
-        board.addList(new TaskList("To Do"));
-        board.addList(new TaskList("Doing"));
-        board.addList(new TaskList("Done"));
+        TaskList todo = service.createList(board.getId(), "To Do");
+        TaskList doing = service.createList(board.getId(), "Doing");
 
-        // Criar Cards
-        TaskList todo = board.getList("To Do");
-        todo.addCard(new Card("Task 1", "Implementar login", new Date()));
-        todo.addCard(new Card("Task 2", "Criar API", new Date()));
+        Card card = service.createCard(board.getId(), todo.getId(),
+                "Implementar login", "Criar autenticação", LocalDate.now().plusDays(5));
 
-        // Visualizar Boards
-        System.out.println("=== BOARDS ===");
-        for (Board b : manager.getBoards()) {
-            System.out.println(b);
-        }
+        System.out.println("Antes do movimento:");
+        System.out.println(todo.getCards());
 
-        // Visualizar Listas
-        System.out.println("\n=== LISTAS ===");
-        for (TaskList l : board.getLists()) {
-            System.out.println(l);
-        }
+        service.moveCard(board.getId(), todo.getId(), doing.getId(), card.getId());
 
-        // Visualizar Cards
-        System.out.println("\n=== CARDS (To Do) ===");
-        for (Card c : todo.getCards()) {
-            System.out.println(c);
-        }
-
-        // Mover Card
-        manager.moveCard(board, "To Do", "Doing", "Task 1");
-
-        System.out.println("\n=== CARDS (Doing após mover) ===");
-        for (Card c : board.getList("Doing").getCards()) {
-            System.out.println(c);
-        }
-
-        // Atualizar Card
-        Card card = board.getList("Doing").getCard("Task 1");
-        if (card != null) {
-            card.update("Task 1 Updated", "Nova descrição", new Date());
-        }
-
-        // Deletar Card
-        board.getList("Doing").removeCard("Task 1 Updated");
-
-        System.out.println("\n=== FINAL ===");
-        for (TaskList l : board.getLists()) {
-            System.out.println(l.getName() + ": " + l.getCards().size() + " cards");
-        }
+        System.out.println("Depois do movimento:");
+        System.out.println(doing.getCards());
     }
 }
+

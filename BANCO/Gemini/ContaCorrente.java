@@ -1,20 +1,17 @@
-class ContaCorrente extends Conta {
-    public ContaCorrente(Cliente titular) { super(titular); }
-
-    @Override
-    public boolean sacar(double valor) {
-        if (valor <= saldo) {
-            saldo -= valor;
-            return true;
-        }
-        return false;
+public class ContaCorrente extends Conta {
+    public ContaCorrente(String titular) {
+        super(titular);
     }
 
-    public boolean transferir(double valor, Conta destino) {
+    public void transferir(double valor, Conta destino) {
         if (this.sacar(valor)) {
             destino.depositar(valor);
-            return true;
+            System.out.println("Transferência para " + destino.getTitular() + " concluída.");
         }
-        return false;
+    }
+
+    @Override
+    public void exibirMenu() {
+        System.out.println("\n--- Conta Corrente de " + getTitular() + " ---");
     }
 }

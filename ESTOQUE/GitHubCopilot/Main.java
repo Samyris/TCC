@@ -1,17 +1,21 @@
 public class Main {
     public static void main(String[] args) {
-        SistemaEstoque sistema = new SistemaEstoque();
+        ArmazemService armazemService = new ArmazemService();
+        ProdutoService produtoService = new ProdutoService();
 
-        sistema.criarArmazem(1, "Armazém Central", "Contagem");
-        sistema.criarArmazem(2, "Armazém Secundário", "Belo Horizonte");
+        // Criar armazéns
+        Armazem a1 = armazemService.criarArmazem("Central", "Contagem");
+        Armazem a2 = armazemService.criarArmazem("Secundário", "Belo Horizonte");
 
-        sistema.registrarProduto(1, "Notebook", "Dell Inspiron", 3500.00, 10);
+        // Registrar produtos
+        Produto p1 = produtoService.registrarProduto("Notebook", "Dell Inspiron", 3500.0, 10);
+        Produto p2 = produtoService.registrarProduto("Mouse", "Logitech", 150.0, 50);
 
-        sistema.entradaProduto(1, 1, 5);
-        sistema.saidaProduto(1, 1, 2);
-        sistema.transferenciaProduto(1, 1, 2, 3);
+        // Exibir dados
+        System.out.println("Armazéns:");
+        armazemService.listarArmazens().forEach(System.out::println);
 
-        sistema.visualizarArmazens();
-        sistema.visualizarMovimentacoes();
+        System.out.println("\nProdutos:");
+        produtoService.listarProdutos().forEach(System.out::println);
     }
 }

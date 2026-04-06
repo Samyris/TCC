@@ -1,5 +1,4 @@
 public class Produto {
-  
     private int id;
     private String nome;
     private String descricao;
@@ -14,7 +13,6 @@ public class Produto {
         this.quantidade = quantidade;
     }
 
-    // Getters e Setters
     public int getId() { return id; }
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
@@ -31,4 +29,3 @@ public class Produto {
                ", preco=" + preco + ", quantidade=" + quantidade + "]";
     }
 }
-

@@ -3,49 +3,45 @@ import java.util.Map;
 
 public class Estacionamento {
     private int totalVagas;
-    private Map<String, Veiculo> veiculos;
+    private Map<Integer, Veiculo> vagas = new HashMap<>();
 
-    public Estacionamento() {
-        this.veiculos = new HashMap<>();
-        this.totalVagas = 0;
+    public void configurarVagas(int total) {
+        this.totalVagas = total;
+        vagas.clear();
+        System.out.println("Estacionamento configurado com " + total + " vagas.");
     }
 
-    public void cadastrarVagas(int quantidade) {
-        this.totalVagas = quantidade;
-        System.out.println("Total de vagas cadastradas: " + totalVagas);
-    }
-
-    public boolean estacionarVeiculo(Veiculo veiculo) {
-        if (veiculos.size() >= totalVagas) {
-            System.out.println("Estacionamento lotado!");
-            return false;
+    public void estacionar(int numeroVaga, Veiculo veiculo) {
+        if (totalVagas == 0) {
+            System.out.println("Configure o número de vagas primeiro.");
+            return;
         }
-        if (veiculos.containsKey(veiculo.getPlaca())) {
-            System.out.println("Veículo já estacionado!");
-            return false;
+        if (numeroVaga < 1 || numeroVaga > totalVagas) {
+            System.out.println("Vaga inválida. Escolha entre 1 e " + totalVagas + ".");
+            return;
         }
-        veiculos.put(veiculo.getPlaca(), veiculo);
-        System.out.println("Veículo estacionado: " + veiculo);
-        return true;
-    }
-
-    public boolean removerVeiculo(String placa) {
-        if (veiculos.remove(placa) != null) {
-            System.out.println("Veículo removido: " + placa);
-            return true;
+        if (vagas.containsKey(numeroVaga)) {
+            System.out.println("Vaga " + numeroVaga + " já está ocupada por: " + vagas.get(numeroVaga));
+            return;
         }
-        System.out.println("Veículo não encontrado!");
-        return false;
+        vagas.put(numeroVaga, veiculo);
+        System.out.println("Veículo " + veiculo + " estacionado na vaga " + numeroVaga + ".");
     }
 
-    public int getVagasDisponiveis() {
-        return totalVagas - veiculos.size();
+    public void remover(int numeroVaga) {
+        if (!vagas.containsKey(numeroVaga)) {
+            System.out.println("Vaga " + numeroVaga + " está vazia.");
+            return;
+        }
+        System.out.println("Veículo " + vagas.remove(numeroVaga) + " removido da vaga " + numeroVaga + ".");
     }
 
-    public void exibirStatus() {
-        System.out.println("\n--- Status do Estacionamento ---");
-        System.out.println("Total de vagas: " + totalVagas);
-        System.out.println("Vagas ocupadas: " + veiculos.size());
-        System.out.println("Vagas disponíveis: " + getVagasDisponiveis());
+    public void vagasDisponiveis() {
+        int disponiveis = totalVagas - vagas.size();
+        System.out.println("Vagas disponíveis: " + disponiveis + "/" + totalVagas);
+        for (int i = 1; i <= totalVagas; i++) {
+            String status = vagas.containsKey(i) ? "OCUPADA - " + vagas.get(i) : "LIVRE";
+            System.out.println("  Vaga " + i + ": " + status);
+        }
     }
 }

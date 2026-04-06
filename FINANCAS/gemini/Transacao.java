@@ -1,38 +1,45 @@
-import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
-public class Transacao {
+// TipoTransacao.java
+enum TipoTransacao {
+    RECEITA, DESPESA
+}
+
+// Transacao.java
+class Transacao {
+    private static int contadorId = 1;
     private int id;
     private String descricao;
-    private BigDecimal valor;
+    private double valor;
     private LocalDate data;
     private String categoria;
-    private boolean isReceita;
+    private TipoTransacao tipo;
 
-    public Transacao(int id, String descricao, BigDecimal valor, LocalDate data, String categoria, boolean isReceita) {
-        this.id = id;
+    public Transacao(String descricao, double valor, LocalDate data, String categoria, TipoTransacao tipo) {
+        this.id = contadorId++;
         this.descricao = descricao;
         this.valor = valor;
         this.data = data;
         this.categoria = categoria;
-        this.isReceita = isReceita;
+        this.tipo = tipo;
     }
 
-    // Getters e Setters
     public int getId() { return id; }
-    public String getDescricao() { return descricao; }
-    public void setDescricao(String d) { this.descricao = d; }
-    public BigDecimal getValor() { return valor; }
-    public void setValor(BigDecimal v) { this.valor = v; }
-    public LocalDate getData() { return data; }
+    public double getValor() { return valor; }
     public String getCategoria() { return categoria; }
-    public void setCategoria(String c) { this.categoria = c; }
-    public boolean isReceita() { return isReceita; }
+    public TipoTransacao getTipo() { return tipo; }
+    public LocalDate getData() { return data; }
+
+    public void setDescricao(String descricao) { this.descricao = descricao; }
+    public void setValor(double valor) { this.valor = valor; }
+    public void setData(LocalDate data) { this.data = data; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
 
     @Override
     public String toString() {
-        String tipo = isReceita ? "[RECEITA]" : "[DESPESA]";
-        return String.format("%d: %s | %s | R$ %.2f | Data: %s | Cat: %s", 
-                id, tipo, descricao, valor, data, categoria);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return String.format("ID: %d | [%s] %s | Categoria: %s | Data: %s | Valor: R$ %.2f",
+                id, tipo, descricao, categoria, data.format(formatter), valor);
     }
 }

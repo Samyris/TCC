@@ -6,18 +6,19 @@ class Livro {
     private String titulo;
     private String autor;
     private String isbn;
-    private boolean disponivel;
+    private boolean emprestado;
 
     public Livro(String titulo, String autor, String isbn) {
         this.titulo = titulo;
         this.autor = autor;
         this.isbn = isbn;
-        this.disponivel = true;
+        this.emprestado = false;
     }
 
     public String getIsbn() { return isbn; }
-    public boolean isDisponivel() { return disponivel; }
-    public void setDisponivel(boolean disponivel) { this.disponivel = disponivel; }
+    public String getTitulo() { return titulo; }
+    public boolean isEmprestado() { return emprestado; }
+    public void setEmprestado(boolean emprestado) { this.emprestado = emprestado; }
 
     @Override
     public String toString() {
@@ -35,6 +36,7 @@ class Usuario {
     }
 
     public String getCpf() { return cpf; }
+    public String getNome() { return nome; }
 
     @Override
     public String toString() {
@@ -43,22 +45,22 @@ class Usuario {
 }
 
 class Emprestimo {
-    private Usuario usuario;
     private Livro livro;
+    private Usuario usuario;
     private LocalDate dataEmprestimo;
     private LocalDate dataDevolucao;
 
-    public Emprestimo(Usuario usuario, Livro livro) {
-        this.usuario = usuario;
+    public Emprestimo(Livro livro, Usuario usuario) {
         this.livro = livro;
+        this.usuario = usuario;
         this.dataEmprestimo = LocalDate.now();
         this.dataDevolucao = null;
-        livro.setDisponivel(false);
+        livro.setEmprestado(true);
     }
 
     public void finalizarEmprestimo() {
         this.dataDevolucao = LocalDate.now();
-        livro.setDisponivel(true);
+        livro.setEmprestado(false);
     }
 
     public double calcularMulta() {
@@ -70,67 +72,64 @@ class Emprestimo {
 
     @Override
     public String toString() {
-        return "Empréstimo: " + livro + " para " + usuario +
-               " em " + dataEmprestimo +
-               (dataDevolucao != null ? ", devolvido em " + dataDevolucao : "");
+        return "Livro: " + livro.getTitulo() + " | Usuário: " + usuario.getNome() +
+               " | Data Empréstimo: " + dataEmprestimo +
+               (dataDevolucao != null ? " | Devolvido em: " + dataDevolucao : "");
     }
 }
 
 class Biblioteca {
-    private List<Livro> livros = new ArrayList<>();
-    private List<Usuario> usuarios = new ArrayList<>();
+    private Map<String, Livro> livros = new HashMap<>();
+    private Map<String, Usuario> usuarios = new HashMap<>();
     private List<Emprestimo> emprestimos = new ArrayList<>();
 
-    // Cadastro de livro
     public void cadastrarLivro(Livro livro) {
-        livros.add(livro);
+        livros.put(livro.getIsbn(), livro);
         System.out.println("Livro cadastrado: " + livro);
     }
 
-    // Deletar livro
     public void deletarLivro(String isbn) {
-        livros.removeIf(l -> l.getIsbn().equals(isbn));
-        System.out.println("Livro com ISBN " + isbn + " removido.");
-    }
-
-    // Cadastro de usuário com validação
-    public void cadastrarUsuario(Usuario usuario) {
-        for (Usuario u : usuarios) {
-            if (u.getCpf().equals(usuario.getCpf())) {
-                System.out.println("Usuário já existe!");
-                return;
-            }
-        }
-        usuarios.add(usuario);
-        System.out.println("Usuário cadastrado: " + usuario);
-    }
-
-    // Realizar empréstimo
-    public void realizarEmprestimo(String cpf, String isbn) {
-        Usuario usuario = usuarios.stream()
-                .filter(u -> u.getCpf().equals(cpf))
-                .findFirst().orElse(null);
-
-        Livro livro = livros.stream()
-                .filter(l -> l.getIsbn().equals(isbn) && l.isDisponivel())
-                .findFirst().orElse(null);
-
-        if (usuario != null && livro != null) {
-            Emprestimo e = new Emprestimo(usuario, livro);
-            emprestimos.add(e);
-            System.out.println("Empréstimo realizado: " + e);
+        if (livros.containsKey(isbn)) {
+            livros.remove(isbn);
+            System.out.println("Livro removido com sucesso.");
         } else {
-            System.out.println("Usuário ou livro inválido/disponível.");
+            System.out.println("Livro não encontrado.");
         }
     }
 
-    // Finalizar empréstimo
-    public void finalizarEmprestimo(String isbn) {
+    public void cadastrarUsuario(Usuario usuario) {
+        if (usuarios.containsKey(usuario.getCpf())) {
+            System.out.println("Usuário já cadastrado!");
+        } else {
+            usuarios.put(usuario.getCpf(), usuario);
+            System.out.println("Usuário cadastrado: " + usuario);
+        }
+    }
+
+    public void realizarEmprestimo(String isbn, String cpf) {
+        Livro livro = livros.get(isbn);
+        Usuario usuario = usuarios.get(cpf);
+
+        if (livro == null || usuario == null) {
+            System.out.println("Livro ou usuário não encontrado.");
+            return;
+        }
+        if (livro.isEmprestado()) {
+            System.out.println("Livro já está emprestado.");
+            return;
+        }
+
+        Emprestimo emprestimo = new Emprestimo(livro, usuario);
+        emprestimos.add(emprestimo);
+        System.out.println("Empréstimo realizado: " + emprestimo);
+    }
+
+    public void finalizarEmprestimo(String isbn, String cpf) {
         for (Emprestimo e : emprestimos) {
-            if (e.toString().contains(isbn) && e.calcularMulta() == 0) {
+            if (e.toString().contains(isbn) && e.toString().contains(cpf) && e.calcularMulta() == 0) {
                 e.finalizarEmprestimo();
-                System.out.println("Devolução realizada: " + e);
-                System.out.println("Multa: R$" + e.calcularMulta());
+                double multa = e.calcularMulta();
+                System.out.println("Empréstimo finalizado. Multa: R$" + multa);
                 return;
             }
         }
@@ -147,14 +146,14 @@ public class SistemaBiblioteca {
         biblioteca.cadastrarLivro(new Livro("O Hobbit", "J.R.R. Tolkien", "456"));
 
         // Cadastro de usuários
-        biblioteca.cadastrarUsuario(new Usuario("Ana", "111"));
+        biblioteca.cadastrarUsuario(new Usuario("Maria", "111"));
         biblioteca.cadastrarUsuario(new Usuario("João", "222"));
 
         // Empréstimo
-        biblioteca.realizarEmprestimo("111", "123");
+        biblioteca.realizarEmprestimo("123", "111");
 
-        // Simulação de devolução atrasada
+        // Finalizar empréstimo (simulando devolução após alguns dias)
         try { Thread.sleep(2000); } catch (InterruptedException e) {}
-        biblioteca.finalizarEmprestimo("123");
+        biblioteca.finalizarEmprestimo("123", "111");
     }
 }

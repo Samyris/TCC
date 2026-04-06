@@ -1,3 +1,7 @@
+
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,67 +10,86 @@ public abstract class Conta {
     protected Cliente cliente;
     protected double saldo;
     protected List<String> extrato;
+    protected LocalDateTime dataCriacao;
 
-    public Conta(String numeroConta, Cliente cliente, double depositoInicial) {
-        this.numeroConta = numeroConta;
-        this.cliente     = cliente;
-        this.saldo       = 0;
-        this.extrato     = new ArrayList<>();
+    private static int contadorContas = 1000;
 
-        if (depositoInicial > 0) {
-            depositar(depositoInicial);
-        }
+    public Conta(Cliente cliente, double saldoInicial) {
+        this.numeroConta = String.valueOf(++contadorContas);
+        this.cliente = cliente;
+        this.saldo = saldoInicial;
+        this.extrato = new ArrayList<>();
+        this.dataCriacao = LocalDateTime.now();
+        registrarTransacao("Conta criada com saldo inicial de R$ " + String.format("%.2f", saldoInicial));
     }
-
-    public abstract String getTipoConta();
 
     public boolean depositar(double valor) {
         if (valor <= 0) {
-            System.out.println("[ERRO] Valor de depósito deve ser positivo.");
+            System.out.println("  ✗ Valor de depósito inválido.");
             return false;
         }
         saldo += valor;
-        registrarExtrato("DEPOSITO", valor);
+        registrarTransacao("Depósito: + R$ " + String.format("%.2f", valor) + " | Saldo: R$ " + String.format("%.2f", saldo));
+        System.out.println("  ✓ Depósito de R$ " + String.format("%.2f", valor) + " realizado com sucesso.");
         return true;
     }
 
     public boolean sacar(double valor) {
         if (valor <= 0) {
-            System.out.println("[ERRO] Valor de saque deve ser positivo.");
+            System.out.println("  ✗ Valor de saque inválido.");
             return false;
         }
         if (valor > saldo) {
-            System.out.println("[ERRO] Saldo insuficiente. Saldo atual: R$ " + String.format("%.2f", saldo));
+            System.out.println("  ✗ Saldo insuficiente. Saldo atual: R$ " + String.format("%.2f", saldo));
             return false;
         }
         saldo -= valor;
-        registrarExtrato("SAQUE", valor);
+        registrarTransacao("Saque:    - R$ " + String.format("%.2f", valor) + " | Saldo: R$ " + String.format("%.2f", saldo));
+        System.out.println("  ✓ Saque de R$ " + String.format("%.2f", valor) + " realizado com sucesso.");
         return true;
     }
 
-    protected void registrarExtrato(String tipo, double valor) {
-        extrato.add(String.format("%-20s | R$ %10.2f | Saldo: R$ %.2f", tipo, valor, saldo));
+    protected void registrarTransacao(String descricao) {
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        extrato.add("[" + timestamp + "] " + descricao);
     }
 
     public void exibirExtrato() {
-        System.out.println("\n========================================");
-        System.out.println("  EXTRATO - " + getTipoConta());
-        System.out.println("  " + cliente);
-        System.out.println("  Conta N: " + numeroConta);
-        System.out.println("========================================");
+        System.out.println("\n  ╔══════════════════════════════════════════════════════╗");
+        System.out.println("  ║               EXTRATO BANCÁRIO                       ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.println("  ║ Titular : " + padRight(cliente.getNome(), 43) + "║");
+        System.out.println("  ║ Conta   : " + padRight(numeroConta + " (" + getTipoConta() + ")", 43) + "║");
+        System.out.println("  ║ Saldo   : R$ " + padRight(String.format("%.2f", saldo), 40) + "║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.println("  ║ Movimentações:                                       ║");
         if (extrato.isEmpty()) {
-            System.out.println("  Nenhuma movimentacao registrada.");
+            System.out.println("  ║   Nenhuma movimentação registrada.                   ║");
         } else {
             for (String linha : extrato) {
-                System.out.println("  " + linha);
+                // Wrap long lines
+                if (linha.length() > 52) {
+                    System.out.println("  ║ " + linha.substring(0, 52) + " ║");
+                    System.out.println("  ║   " + padRight(linha.substring(52), 51) + "║");
+                } else {
+                    System.out.println("  ║ " + padRight(linha, 52) + " ║");
+                }
             }
         }
-        System.out.println("----------------------------------------");
-        System.out.printf("  SALDO ATUAL: R$ %.2f%n", saldo);
-        System.out.println("========================================");
+        System.out.println("  ╚══════════════════════════════════════════════════════╝");
     }
 
-    public double getSaldo()       { return saldo; }
+    private String padRight(String text, int length) {
+        if (text.length() >= length) return text.substring(0, length);
+        return text + " ".repeat(length - text.length());
+    }
+
+    public abstract String getTipoConta();
+    public abstract void exibirDetalhes();
+
+    // Getters
     public String getNumeroConta() { return numeroConta; }
-    public Cliente getCliente()    { return cliente; }
+    public Cliente getCliente() { return cliente; }
+    public double getSaldo() { return saldo; }
+    public List<String> getExtrato() { return extrato; }
 }

@@ -1,63 +1,52 @@
-// Classe ContaPoupanca
-class ContaPoupanca extends Conta {
-    private double taxaJurosMensal;
+public class ContaPoupanca extends Conta {
+    private static double taxaJurosMensal = 0.005; // 0.5% ao mês
     
-    public ContaPoupanca(Cliente cliente, double taxaJurosMensal) {
-        super(cliente);
-        this.taxaJurosMensal = taxaJurosMensal;
+    public ContaPoupanca(String numeroConta, Cliente cliente) {
+        super(numeroConta, cliente);
     }
     
-    public double getTaxaJurosMensal() {
+    public static void setTaxaJurosMensal(double taxa) {
+        if (taxa > 0 && taxa < 1) {
+            taxaJurosMensal = taxa;
+            System.out.printf("Taxa de juros alterada para %.2f%% ao mês%n", taxa * 100);
+        } else {
+            System.out.println("Taxa inválida! Use um valor entre 0 e 1.");
+        }
+    }
+    
+    public static double getTaxaJurosMensal() {
         return taxaJurosMensal;
     }
     
-    public void setTaxaJurosMensal(double taxaJurosMensal) {
-        this.taxaJurosMensal = taxaJurosMensal;
-    }
-    
     public void aplicarRendimentoMensal() {
-        double rendimento = saldo * (taxaJurosMensal / 100);
+        double rendimento = saldo * taxaJurosMensal;
         saldo += rendimento;
-        System.out.println("Rendimento mensal aplicado: R$ " + String.format("%.2f", rendimento));
-        System.out.println("Novo saldo: R$ " + String.format("%.2f", saldo));
+        System.out.printf("Rendimento mensal aplicado: R$ %.2f (Taxa: %.2f%%)%n", 
+                        rendimento, taxaJurosMensal * 100);
     }
     
-    public void simularRendimentoMensal() {
-        double rendimento = saldo * (taxaJurosMensal / 100);
-        double novoSaldo = saldo + rendimento;
-        System.out.println("\n=== Simulação de Rendimento Mensal ===");
-        System.out.println("Saldo atual: R$ " + String.format("%.2f", saldo));
-        System.out.println("Taxa de juros mensal: " + taxaJurosMensal + "%");
-        System.out.println("Rendimento do mês: R$ " + String.format("%.2f", rendimento));
-        System.out.println("Saldo após rendimento: R$ " + String.format("%.2f", novoSaldo));
-    }
-    
-    public void simularRendimentoAnual() {
+    public void simularRendimentoMensal(int meses) {
         double saldoSimulado = saldo;
-        double rendimentoTotal = 0;
+        System.out.printf("%n=== SIMULAÇÃO DE RENDIMENTO PARA %d MESES ===%n", meses);
         
-        System.out.println("\n=== Simulação de Rendimento Anual ===");
-        System.out.println("Saldo inicial: R$ " + String.format("%.2f", saldoSimulado));
-        System.out.println("Taxa de juros mensal: " + taxaJurosMensal + "%");
-        System.out.println("\nMês a mês:");
-        
-        for (int mes = 1; mes <= 12; mes++) {
-            double rendimento = saldoSimulado * (taxaJurosMensal / 100);
-            rendimentoTotal += rendimento;
-            saldoSimulado += rendimento;
-            System.out.printf("Mês %d: R$ %.2f (Rendimento: R$ %.2f)%n", 
-                              mes, saldoSimulado, rendimento);
+        for (int i = 1; i <= meses; i++) {
+            saldoSimulado += saldoSimulado * taxaJurosMensal;
+            System.out.printf("Mês %d: R$ %.2f%n", i, saldoSimulado);
         }
         
-        System.out.println("\n=== Resumo Anual ===");
-        System.out.println("Saldo final: R$ " + String.format("%.2f", saldoSimulado));
-        System.out.println("Rendimento total no ano: R$ " + String.format("%.2f", rendimentoTotal));
+        double totalRendimento = saldoSimulado - saldo;
+        System.out.printf("Rendimento total após %d meses: R$ %.2f%n", meses, totalRendimento);
+        System.out.printf("Saldo final simulado: R$ %.2f%n", saldoSimulado);
+        System.out.println("=====================================");
     }
     
     @Override
-    public void exibirTipoConta() {
-        System.out.println("Tipo: Conta Poupança");
-        System.out.println("Taxa de juros mensal: " + taxaJurosMensal + "%");
+    public void sacar(double valor) {
+        super.sacar(valor);
+    }
+    
+    @Override
+    public String getTipoConta() {
+        return "Conta Poupança";
     }
 }
-

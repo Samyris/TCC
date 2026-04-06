@@ -24,43 +24,55 @@ class Card {
 
     @Override
     public String toString() {
-        return "Card{" + "title='" + title + '\'' +
+        return "Card{" +
+                "title='" + title + '\'' +
                 ", description='" + description + '\'' +
-                ", dueDate=" + dueDate + '}';
+                ", dueDate=" + dueDate +
+                '}';
     }
 }
 
-class ProjectList {
+class ListProject {
     private String name;
     private List<Card> cards = new ArrayList<>();
 
-    public ProjectList(String name) {
+    public ListProject(String name) {
         this.name = name;
     }
+
+    // CRUD de cartões
+    public void addCard(Card card) { cards.add(card); }
+    public List<Card> getCards() { return cards; }
+    public void updateCard(int index, Card card) { cards.set(index, card); }
+    public void removeCard(int index) { cards.remove(index); }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
-    public void addCard(Card card) { cards.add(card); }
-    public void removeCard(Card card) { cards.remove(card); }
-    public List<Card> getCards() { return cards; }
-
     @Override
     public String toString() {
-        return "List{" + "name='" + name + '\'' +
-                ", cards=" + cards + '}';
+        return "ListProject{" +
+                "name='" + name + '\'' +
+                ", cards=" + cards +
+                '}';
     }
 }
 
 class Board {
     private String name;
     private String description;
-    private List<ProjectList> lists = new ArrayList<>();
+    private List<ListProject> lists = new ArrayList<>();
 
     public Board(String name, String description) {
         this.name = name;
         this.description = description;
     }
+
+    // CRUD de listas
+    public void addList(ListProject list) { lists.add(list); }
+    public List<ListProject> getLists() { return lists; }
+    public void updateList(int index, ListProject list) { lists.set(index, list); }
+    public void removeList(int index) { lists.remove(index); }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -68,39 +80,30 @@ class Board {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public void addList(ProjectList list) { lists.add(list); }
-    public void removeList(ProjectList list) { lists.remove(list); }
-    public List<ProjectList> getLists() { return lists; }
-
     @Override
     public String toString() {
-        return "Board{" + "name='" + name + '\'' +
+        return "Board{" +
+                "name='" + name + '\'' +
                 ", description='" + description + '\'' +
-                ", lists=" + lists + '}';
+                ", lists=" + lists +
+                '}';
     }
 }
 
 class ProjectManager {
     private List<Board> boards = new ArrayList<>();
 
-    public void createBoard(String name, String description) {
-        boards.add(new Board(name, description));
-    }
-
+    // CRUD de quadros
+    public void addBoard(Board board) { boards.add(board); }
     public List<Board> getBoards() { return boards; }
+    public void updateBoard(int index, Board board) { boards.set(index, board); }
+    public void removeBoard(int index) { boards.remove(index); }
 
-    public void updateBoard(Board board, String newName, String newDescription) {
-        board.setName(newName);
-        board.setDescription(newDescription);
-    }
-
-    public void deleteBoard(Board board) { boards.remove(board); }
-
-    public void moveCard(Board board, ProjectList fromList, ProjectList toList, Card card) {
-        if (fromList.getCards().contains(card)) {
-            fromList.removeCard(card);
-            toList.addCard(card);
-        }
+    // Mover cartão entre listas
+    public void moveCard(Board board, int fromListIndex, int cardIndex, int toListIndex) {
+        Card card = board.getLists().get(fromListIndex).getCards().get(cardIndex);
+        board.getLists().get(fromListIndex).removeCard(cardIndex);
+        board.getLists().get(toListIndex).addCard(card);
     }
 }
 
@@ -109,23 +112,26 @@ public class Main {
         ProjectManager pm = new ProjectManager();
 
         // Criar quadro
-        pm.createBoard("Projeto X", "Quadro do Projeto X");
-        Board board = pm.getBoards().get(0);
+        Board board = new Board("Projeto X", "Quadro do Projeto X");
+        pm.addBoard(board);
 
         // Criar listas
-        ProjectList todo = new ProjectList("To Do");
-        ProjectList doing = new ProjectList("Doing");
+        ListProject todo = new ListProject("To Do");
+        ListProject doing = new ListProject("Doing");
         board.addList(todo);
         board.addList(doing);
 
         // Criar cartões
-        Card card1 = new Card("Implementar login", "Criar tela de login", LocalDate.of(2026, 4, 5));
+        Card card1 = new Card("Implementar login", "Criar tela de login", LocalDate.of(2026, 4, 10));
         todo.addCard(card1);
 
-        // Mover cartão
-        pm.moveCard(board, todo, doing, card1);
+        // Visualizar
+        System.out.println(pm.getBoards());
 
-        // Visualizar quadro
-        System.out.println(board);
+        // Mover cartão
+        pm.moveCard(board, 0, 0, 1);
+
+        // Visualizar após mover
+        System.out.println(pm.getBoards());
     }
 }

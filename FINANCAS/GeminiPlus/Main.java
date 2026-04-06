@@ -1,92 +1,34 @@
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.util.InputMismatchException;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        GerenciadorFinanceiro gerenciador = new GerenciadorFinanceiro();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        boolean executando = true;
+        FinanceService financeService = new FinanceService();
 
-        System.out.println("Bem-vindo ao Sistema de Finanças Pessoais!");
+        // 1. Registrando Receitas
+        Transaction salario = new Transaction("Salário Mensal", new BigDecimal("5500.00"), LocalDate.of(2026, 4, 5), "Salário", TransactionType.INCOME);
+        Transaction freela = new Transaction("Projeto Freelance", new BigDecimal("1200.00"), LocalDate.of(2026, 4, 10), "Extra", TransactionType.INCOME);
+        
+        financeService.addTransaction(salario);
+        financeService.addTransaction(freela);
 
-        while (executando) {
-            System.out.println("\nEscolha uma opção:");
-            System.out.println("1. Registrar Receita");
-            System.out.println("2. Registrar Despesa");
-            System.out.println("3. Atualizar Transação");
-            System.out.println("4. Excluir Transação");
-            System.out.println("5. Ver Saldo Atual");
-            System.out.println("6. Ver Receitas por Categoria");
-            System.out.println("7. Ver Despesas por Categoria");
-            System.out.println("8. Gerar Relatório Detalhado");
-            System.out.println("9. Sair");
-            System.out.print("Opção: ");
+        // 2. Registrando Despesas
+        Transaction aluguel = new Transaction("Aluguel", new BigDecimal("1500.00"), LocalDate.of(2026, 4, 8), "Moradia", TransactionType.EXPENSE);
+        Transaction mercado = new Transaction("Compras Supermercado", new BigDecimal("800.00"), LocalDate.of(2026, 4, 12), "Alimentação", TransactionType.EXPENSE);
+        Transaction ifood = new Transaction("Delivery", new BigDecimal("150.00"), LocalDate.of(2026, 4, 15), "Alimentação", TransactionType.EXPENSE);
+        
+        financeService.addTransaction(aluguel);
+        financeService.addTransaction(mercado);
+        financeService.addTransaction(ifood);
 
-            int opcao = scanner.nextInt();
-            scanner.nextLine(); // Limpar o buffer
+        // 3. Atualizando uma transação (Ex: O delivery foi mais caro que o esperado)
+        Transaction ifoodAtualizado = new Transaction("Delivery", new BigDecimal("180.00"), LocalDate.of(2026, 4, 15), "Alimentação", TransactionType.EXPENSE);
+        financeService.updateTransaction(ifood.getId(), ifoodAtualizado);
 
-            try {
-                switch (opcao) {
-                    case 1:
-                    case 2:
-                        String tipo = (opcao == 1) ? "RECEITA" : "DESPESA";
-                        System.out.print("Valor (Ex: 1500,00): ");
-                        double valor = scanner.nextDouble();
-                        scanner.nextLine();
-                        System.out.print("Data (DD/MM/AAAA): ");
-                        LocalDate data = LocalDate.parse(scanner.nextLine(), formatter);
-                        System.out.print("Categoria: ");
-                        String categoria = scanner.nextLine();
-                        gerenciador.adicionarTransacao(tipo, valor, data, categoria);
-                        break;
-                    case 3:
-                        System.out.print("ID da transação a ser atualizada: ");
-                        int idAtualizar = scanner.nextInt();
-                        scanner.nextLine();
-                        System.out.print("Novo Valor: ");
-                        double novoValor = scanner.nextDouble();
-                        scanner.nextLine();
-                        System.out.print("Nova Data (DD/MM/AAAA): ");
-                        LocalDate novaData = LocalDate.parse(scanner.nextLine(), formatter);
-                        System.out.print("Nova Categoria: ");
-                        String novaCategoria = scanner.nextLine();
-                        gerenciador.atualizarTransacao(idAtualizar, novoValor, novaData, novaCategoria);
-                        break;
-                    case 4:
-                        System.out.print("ID da transação a ser excluída: ");
-                        int idExcluir = scanner.nextInt();
-                        gerenciador.excluirTransacao(idExcluir);
-                        break;
-                    case 5:
-                        System.out.printf("\nSaldo Atual: R$ %.2f\n", gerenciador.calcularSaldo());
-                        break;
-                    case 6:
-                        gerenciador.exibirPorCategoria("RECEITA");
-                        break;
-                    case 7:
-                        gerenciador.exibirPorCategoria("DESPESA");
-                        break;
-                    case 8:
-                        gerenciador.gerarRelatorioDetalhado();
-                        break;
-                    case 9:
-                        executando = false;
-                        System.out.println("Saindo... Até logo!");
-                        break;
-                    default:
-                        System.out.println("Opção inválida. Tente novamente.");
-                }
-            } catch (DateTimeParseException e) {
-                System.out.println("Erro: Formato de data inválido. Use DD/MM/AAAA.");
-            } catch (InputMismatchException e) {
-                System.out.println("Erro: Entrada inválida. Verifique os números digitados (use vírgula para decimais).");
-                scanner.nextLine(); // Limpar o scanner em caso de erro
-            }
-        }
-        scanner.close();
+        // 4. Excluindo uma transação (Ex: Projeto freelance foi cancelado antes de receber)
+        financeService.deleteTransaction(freela.getId());
+
+        // 5, 6, 7 e 8. Gerando o relatório completo (Saldo, Agrupamentos e Detalhamentos)
+        financeService.printFinancialReport();
     }
 }

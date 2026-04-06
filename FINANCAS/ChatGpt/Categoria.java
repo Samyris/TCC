@@ -1,9 +1,9 @@
 public enum Categoria {
-    SALARIO,
     ALIMENTACAO,
     TRANSPORTE,
-    LAZER,
     MORADIA,
+    LAZER,
+    SAUDE,
     EDUCACAO,
     OUTROS
 }

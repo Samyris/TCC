@@ -1,66 +1,61 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.UUID;
 
-public class Veiculo {
+// Classe que representa um veículo
+class Veiculo {
     private String placa;
     private String modelo;
     private String cor;
     private LocalDateTime horaEntrada;
-    private int numeroVaga;
-
-    public Veiculo(String placa, String modelo, String cor, int numeroVaga) {
+    private String idEstacionamento;
+    
+    public Veiculo(String placa, String modelo, String cor) {
         this.placa = placa;
         this.modelo = modelo;
         this.cor = cor;
         this.horaEntrada = LocalDateTime.now();
-        this.numeroVaga = numeroVaga;
+        this.idEstacionamento = UUID.randomUUID().toString().substring(0, 8);
     }
-
-    // Getters e Setters
+    
     public String getPlaca() {
         return placa;
     }
-
-    public void setPlaca(String placa) {
-        this.placa = placa;
-    }
-
+    
     public String getModelo() {
         return modelo;
     }
-
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
-    }
-
+    
     public String getCor() {
         return cor;
     }
-
-    public void setCor(String cor) {
-        this.cor = cor;
-    }
-
+    
     public LocalDateTime getHoraEntrada() {
         return horaEntrada;
     }
-
-    public int getNumeroVaga() {
-        return numeroVaga;
+    
+    public String getIdEstacionamento() {
+        return idEstacionamento;
     }
-
-    public void setNumeroVaga(int numeroVaga) {
-        this.numeroVaga = numeroVaga;
+    
+    public long calcularTempoEstacionado() {
+        LocalDateTime agora = LocalDateTime.now();
+        return java.time.Duration.between(horaEntrada, agora).toMinutes();
     }
-
-    public String getHoraEntradaFormatada() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-        return horaEntrada.format(formatter);
+    
+    public double calcularValor(double valorHora) {
+        long minutos = calcularTempoEstacionado();
+        long horas = (long) Math.ceil(minutos / 60.0);
+        return horas * valorHora;
     }
-
+    
     @Override
     public String toString() {
-        return String.format("Placa: %s | Modelo: %s | Cor: %s | Vaga: %d | Entrada: %s",
-                placa, modelo, cor, numeroVaga, getHoraEntradaFormatada());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        return String.format("ID: %s | Placa: %s | Modelo: %s | Cor: %s | Entrada: %s",
+                idEstacionamento, placa, modelo, cor, horaEntrada.format(formatter));
     }
 }

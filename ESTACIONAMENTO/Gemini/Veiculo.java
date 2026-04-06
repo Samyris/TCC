@@ -12,6 +12,6 @@ public class Veiculo {
 
     @Override
     public String toString() {
-        return "Modelo: " + modelo + " | Placa: " + placa;
+        return "Veículo [Placa: " + placa + ", Modelo: " + modelo + "]";
     }
 }

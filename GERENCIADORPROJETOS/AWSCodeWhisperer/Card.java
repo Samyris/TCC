@@ -22,6 +22,6 @@ public class Card {
 
     @Override
     public String toString() {
-        return "[" + id + "] " + title + " | " + description + " | Vence: " + dueDate;
+        return "[" + id + "] " + title + " | " + description + " | Vencimento: " + dueDate;
     }
 }

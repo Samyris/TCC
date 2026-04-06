@@ -1,66 +1,112 @@
+
 public class ContaPoupanca extends Conta {
+    private double taxaJurosMensal; // em decimal, ex: 0.005 = 0.5%
+    private int mesesRendimento;
 
-    private double taxaJurosMensal; // ex.: 0.005 = 0.5% ao mes
-
-    public ContaPoupanca(String numeroConta, Cliente cliente,
-                         double depositoInicial, double taxaJurosMensal) {
-        super(numeroConta, cliente, depositoInicial);
+    public ContaPoupanca(Cliente cliente, double saldoInicial, double taxaJurosMensal) {
+        super(cliente, saldoInicial);
         this.taxaJurosMensal = taxaJurosMensal;
+        this.mesesRendimento = 0;
     }
 
-    @Override
-    public String getTipoConta() {
-        return "CONTA POUPANCA";
-    }
-
-    /**
-     * Aplica o rendimento de 1 mes sobre o saldo atual.
-     */
     public void aplicarRendimentoMensal() {
         double rendimento = saldo * taxaJurosMensal;
         saldo += rendimento;
-        registrarExtrato("RENDIMENTO MENSAL", rendimento);
-        System.out.printf("[OK] Rendimento de R$ %.2f aplicado. Novo saldo: R$ %.2f%n",
-                rendimento, saldo);
+        mesesRendimento++;
+        registrarTransacao(String.format("Rendimento mensal (%.2f%%): + R$ %.2f | Saldo: R$ %.2f",
+                taxaJurosMensal * 100, rendimento, saldo));
+        System.out.printf("  ✓ Rendimento mensal de R$ %.2f (%.2f%%) aplicado. Novo saldo: R$ %.2f%n",
+                rendimento, taxaJurosMensal * 100, saldo);
     }
 
-    /**
-     * Simula o crescimento do saldo durante N meses sem novos depositos.
-     * Nao altera o saldo real da conta.
-     */
     public void simularRendimento(int meses) {
-        System.out.println("\n========================================");
-        System.out.println("  SIMULACAO DE RENDIMENTO");
-        System.out.println("  " + cliente.getNome() + " | Conta: " + numeroConta);
-        System.out.printf("  Taxa mensal: %.4f%% | Periodo: %d mes(es)%n",
-                taxaJurosMensal * 100, meses);
-        System.out.println("========================================");
-        System.out.printf("  %-6s | %s%n", "MES", "SALDO PROJETADO");
-        System.out.println("  -------+-------------------");
+        System.out.println("\n  ╔══════════════════════════════════════════════════════╗");
+        System.out.println("  ║           SIMULAÇÃO DE RENDIMENTO POUPANÇA           ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.printf("  ║ Titular       : %-36s ║%n", getCliente().getNome());
+        System.out.printf("  ║ Saldo Inicial : R$ %-33s ║%n", String.format("%.2f", saldo));
+        System.out.printf("  ║ Taxa Mensal   : %-36s ║%n", String.format("%.4f%%", taxaJurosMensal * 100));
+        System.out.printf("  ║ Taxa Anual    : %-36s ║%n", String.format("%.4f%%", calcularTaxaAnual() * 100));
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.println("  ║  Mês │ Saldo              │ Rendimento no Mês       ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
 
-        double saldoSimulado = this.saldo;
-        System.out.printf("  %-6s | R$ %.2f  (saldo atual)%n", "0", saldoSimulado);
+        double saldoSimulado = saldo;
+        double totalRendimento = 0;
 
-        for (int i = 1; i <= meses; i++) {
-            saldoSimulado += saldoSimulado * taxaJurosMensal;
-            System.out.printf("  %-6d | R$ %.2f%n", i, saldoSimulado);
+        for (int mes = 1; mes <= meses; mes++) {
+            double rendimentoMes = saldoSimulado * taxaJurosMensal;
+            saldoSimulado += rendimentoMes;
+            totalRendimento += rendimentoMes;
+
+            if (mes <= 12 || mes % 12 == 0 || mes == meses) {
+                System.out.printf("  ║  %3d │ R$ %-15s │ + R$ %-19s ║%n",
+                        mes,
+                        String.format("%.2f", saldoSimulado),
+                        String.format("%.2f", rendimentoMes));
+            } else if (mes == 13) {
+                System.out.println("  ║  ... │ ...                │ ...                     ║");
+            }
         }
 
-        double totalRendimento = saldoSimulado - this.saldo;
-        System.out.println("  ----------------------------------------");
-        System.out.printf("  Rendimento total projetado : R$ %.2f%n", totalRendimento);
-        System.out.printf("  Saldo final projetado      : R$ %.2f%n", saldoSimulado);
-        System.out.println("========================================");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.printf("  ║ Saldo Final   : R$ %-33s ║%n", String.format("%.2f", saldoSimulado));
+        System.out.printf("  ║ Total Ganho   : R$ %-33s ║%n", String.format("%.2f", totalRendimento));
+        System.out.printf("  ║ Rentabilidade : %-36s ║%n",
+                String.format("%.2f%%", (totalRendimento / saldo) * 100));
+        System.out.println("  ╚══════════════════════════════════════════════════════╝");
+    }
+
+    public void simularRendimentoAnual() {
+        System.out.println("\n  ╔══════════════════════════════════════════════════════╗");
+        System.out.println("  ║         SIMULAÇÃO DE RENDIMENTO ANUAL (5 ANOS)       ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.printf("  ║ Saldo Base    : R$ %-33s ║%n", String.format("%.2f", saldo));
+        System.out.printf("  ║ Taxa Mensal   : %-36s ║%n", String.format("%.4f%%", taxaJurosMensal * 100));
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.println("  ║  Ano │ Saldo ao Final     │ Rendimento no Ano       ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+
+        double saldoSimulado = saldo;
+        for (int ano = 1; ano <= 5; ano++) {
+            double saldoInicio = saldoSimulado;
+            for (int mes = 0; mes < 12; mes++) {
+                saldoSimulado *= (1 + taxaJurosMensal);
+            }
+            double rendimentoAno = saldoSimulado - saldoInicio;
+            System.out.printf("  ║  %3d │ R$ %-15s │ + R$ %-19s ║%n",
+                    ano,
+                    String.format("%.2f", saldoSimulado),
+                    String.format("%.2f", rendimentoAno));
+        }
+
+        System.out.println("  ╠══════════════════════════════════════════════════════╣");
+        System.out.printf("  ║ Taxa Anual Ef.: %-36s ║%n", String.format("%.4f%%", calcularTaxaAnual() * 100));
+        System.out.println("  ╚══════════════════════════════════════════════════════╝");
+    }
+
+    private double calcularTaxaAnual() {
+        return Math.pow(1 + taxaJurosMensal, 12) - 1;
+    }
+
+    @Override
+    public String getTipoConta() { return "Conta Poupança"; }
+
+    @Override
+    public void exibirDetalhes() {
+        System.out.println("\n  ┌─────────────────────────────────────────┐");
+        System.out.println("  │         CONTA POUPANÇA                  │");
+        System.out.println("  ├─────────────────────────────────────────┤");
+        System.out.printf("  │ Titular       : %-23s │%n", getCliente().getNome());
+        System.out.printf("  │ Nº da Conta   : %-23s │%n", numeroConta);
+        System.out.printf("  │ CPF           : %-23s │%n", getCliente().getCpf());
+        System.out.printf("  │ Saldo Atual   : R$ %-20s │%n", String.format("%.2f", saldo));
+        System.out.printf("  │ Taxa Mensal   : %-23s │%n", String.format("%.4f%%", taxaJurosMensal * 100));
+        System.out.printf("  │ Taxa Anual    : %-23s │%n", String.format("%.4f%%", calcularTaxaAnual() * 100));
+        System.out.printf("  │ Meses Rendidos: %-23s │%n", mesesRendimento);
+        System.out.println("  └─────────────────────────────────────────┘");
     }
 
     public double getTaxaJurosMensal() { return taxaJurosMensal; }
-
-    public void setTaxaJurosMensal(double taxa) {
-        if (taxa > 0) {
-            this.taxaJurosMensal = taxa;
-            System.out.printf("[OK] Taxa de juros atualizada para %.4f%% ao mes.%n", taxa * 100);
-        } else {
-            System.out.println("[ERRO] Taxa invalida.");
-        }
-    }
+    public int getMesesRendimento() { return mesesRendimento; }
 }

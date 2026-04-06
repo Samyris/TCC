@@ -1,25 +1,23 @@
 import java.time.LocalDate;
 
 public class Movimentacao {
-    private Produto produto;
-    private Armazem armazemOrigem;
-    private Armazem armazemDestino;
+    private int produtoId;
+    private int armazemId;
     private int quantidade;
     private LocalDate data;
-    private String tipo; // Entrada, Saída, Transferência
+    private String tipo; // "ENTRADA", "SAIDA", "TRANSFERENCIA"
 
-    public Movimentacao(Produto produto, Armazem origem, Armazem destino, int quantidade, String tipo) {
-        this.produto = produto;
-        this.armazemOrigem = origem;
-        this.armazemDestino = destino;
+    public Movimentacao(int produtoId, int armazemId, int quantidade, LocalDate data, String tipo) {
+        this.produtoId = produtoId;
+        this.armazemId = armazemId;
         this.quantidade = quantidade;
-        this.data = LocalDate.now();
+        this.data = data;
         this.tipo = tipo;
     }
 
     @Override
     public String toString() {
-        return "Movimentacao [produto=" + produto.getNome() + ", tipo=" + tipo +
-               ", quantidade=" + quantidade + ", data=" + data + "]";
+        return "Movimentacao [produtoId=" + produtoId + ", armazemId=" + armazemId +
+               ", quantidade=" + quantidade + ", data=" + data + ", tipo=" + tipo + "]";
     }
 }

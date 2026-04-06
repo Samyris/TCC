@@ -1,25 +1,24 @@
-import java.time.LocalDate;
 import java.util.*;
+import java.time.LocalDate;
 
 // Classe base para transações
-abstract class Transaction {
-    private double valor;
-    private LocalDate data;
-    private String categoria;
+abstract class Transacao {
+    protected double valor;
+    protected LocalDate data;
+    protected String categoria;
 
-    public Transaction(double valor, LocalDate data, String categoria) {
+    public Transacao(double valor, LocalDate data, String categoria) {
         this.valor = valor;
         this.data = data;
         this.categoria = categoria;
     }
 
     public double getValor() { return valor; }
-    public void setValor(double valor) { this.valor = valor; }
-
     public LocalDate getData() { return data; }
-    public void setData(LocalDate data) { this.data = data; }
-
     public String getCategoria() { return categoria; }
+
+    public void setValor(double valor) { this.valor = valor; }
+    public void setData(LocalDate data) { this.data = data; }
     public void setCategoria(String categoria) { this.categoria = categoria; }
 
     @Override
@@ -29,90 +28,106 @@ abstract class Transaction {
 }
 
 // Receita
-class Income extends Transaction {
-    public Income(double valor, LocalDate data, String categoria) {
+class Receita extends Transacao {
+    public Receita(double valor, LocalDate data, String categoria) {
         super(valor, data, categoria);
     }
 }
 
 // Despesa
-class Expense extends Transaction {
-    public Expense(double valor, LocalDate data, String categoria) {
+class Despesa extends Transacao {
+    public Despesa(double valor, LocalDate data, String categoria) {
         super(valor, data, categoria);
     }
 }
 
-// Gerenciador financeiro
-class FinanceManager {
-    private List<Income> receitas = new ArrayList<>();
-    private List<Expense> despesas = new ArrayList<>();
+// Sistema de Finanças
+class SistemaFinanceiro {
+    private List<Receita> receitas = new ArrayList<>();
+    private List<Despesa> despesas = new ArrayList<>();
 
     // Adicionar
-    public void addIncome(Income income) { receitas.add(income); }
-    public void addExpense(Expense expense) { despesas.add(expense); }
+    public void adicionarReceita(double valor, LocalDate data, String categoria) {
+        receitas.add(new Receita(valor, data, categoria));
+    }
+
+    public void adicionarDespesa(double valor, LocalDate data, String categoria) {
+        despesas.add(new Despesa(valor, data, categoria));
+    }
 
     // Atualizar
-    public void updateIncome(int index, Income income) {
-        if(index >= 0 && index < receitas.size()) receitas.set(index, income);
+    public void atualizarReceita(int index, double valor, LocalDate data, String categoria) {
+        if (index >= 0 && index < receitas.size()) {
+            Receita r = receitas.get(index);
+            r.setValor(valor);
+            r.setData(data);
+            r.setCategoria(categoria);
+        }
     }
-    public void updateExpense(int index, Expense expense) {
-        if(index >= 0 && index < despesas.size()) despesas.set(index, expense);
+
+    public void atualizarDespesa(int index, double valor, LocalDate data, String categoria) {
+        if (index >= 0 && index < despesas.size()) {
+            Despesa d = despesas.get(index);
+            d.setValor(valor);
+            d.setData(data);
+            d.setCategoria(categoria);
+        }
     }
 
     // Excluir
-    public void deleteIncome(int index) {
-        if(index >= 0 && index < receitas.size()) receitas.remove(index);
+    public void excluirReceita(int index) {
+        if (index >= 0 && index < receitas.size()) receitas.remove(index);
     }
-    public void deleteExpense(int index) {
-        if(index >= 0 && index < despesas.size()) despesas.remove(index);
+
+    public void excluirDespesa(int index) {
+        if (index >= 0 && index < despesas.size()) despesas.remove(index);
     }
 
     // Saldo atual
-    public double getSaldo() {
-        double totalReceitas = receitas.stream().mapToDouble(Income::getValor).sum();
-        double totalDespesas = despesas.stream().mapToDouble(Expense::getValor).sum();
+    public double calcularSaldo() {
+        double totalReceitas = receitas.stream().mapToDouble(Receita::getValor).sum();
+        double totalDespesas = despesas.stream().mapToDouble(Despesa::getValor).sum();
         return totalReceitas - totalDespesas;
     }
 
-    // Visualização por categoria
-    public void viewExpensesByCategory(String categoria) {
-        despesas.stream()
-                .filter(e -> e.getCategoria().equalsIgnoreCase(categoria))
-                .forEach(System.out::println);
-    }
-
-    public void viewIncomesByCategory(String categoria) {
+    // Visualizar por categoria
+    public void visualizarReceitasPorCategoria(String categoria) {
         receitas.stream()
                 .filter(r -> r.getCategoria().equalsIgnoreCase(categoria))
                 .forEach(System.out::println);
     }
 
+    public void visualizarDespesasPorCategoria(String categoria) {
+        despesas.stream()
+                .filter(d -> d.getCategoria().equalsIgnoreCase(categoria))
+                .forEach(System.out::println);
+    }
+
     // Relatório financeiro
-    public void generateReport() {
+    public void gerarRelatorio() {
         System.out.println("=== Relatório Financeiro ===");
         System.out.println("Receitas:");
         receitas.forEach(System.out::println);
-        System.out.println("\nDespesas:");
+        System.out.println("Despesas:");
         despesas.forEach(System.out::println);
-        System.out.println("\nSaldo atual: " + getSaldo());
+        System.out.println("Saldo atual: " + calcularSaldo());
     }
 }
 
 // Programa principal
 public class Main {
     public static void main(String[] args) {
-        FinanceManager fm = new FinanceManager();
+        SistemaFinanceiro sistema = new SistemaFinanceiro();
 
-        // Exemplos de uso
-        fm.addIncome(new Income(5000, LocalDate.of(2026, 3, 1), "Salário"));
-        fm.addExpense(new Expense(1200, LocalDate.of(2026, 3, 5), "Aluguel"));
-        fm.addExpense(new Expense(300, LocalDate.of(2026, 3, 7), "Supermercado"));
+        sistema.adicionarReceita(5000, LocalDate.of(2026, 4, 1), "Salário");
+        sistema.adicionarDespesa(1500, LocalDate.of(2026, 4, 2), "Aluguel");
+        sistema.adicionarDespesa(500, LocalDate.of(2026, 4, 3), "Supermercado");
 
-        fm.generateReport();
+        sistema.gerarRelatorio();
 
         System.out.println("\nDespesas na categoria 'Supermercado':");
-        fm.viewExpensesByCategory("Supermercado");
+        sistema.visualizarDespesasPorCategoria("Supermercado");
 
-        System.out.println("\nSaldo atual: " + fm.getSaldo());
+        System.out.println("\nSaldo atual: " + sistema.calcularSaldo());
     }
 }
