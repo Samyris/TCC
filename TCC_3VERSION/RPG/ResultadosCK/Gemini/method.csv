@@ -1,0 +1,14 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Guerreiro,Guerreiro/0,true,2,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Guerreiro,atacar/1[Personagem],false,7,1,1,0,1,1,2,4,0,0,1,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Guerreiro,habilidadeEspecial/1[Personagem],false,13,1,1,0,1,1,2,4,0,0,1,2,0,0,0,0,0,0,1,1,0,1,0,0,0,0,8,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Mago,habilidadeEspecial/1[Personagem],false,31,1,1,0,1,1,2,5,0,0,1,2,0,0,0,0,0,0,1,2,1,1,0,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Mago,atacar/1[Personagem],false,25,1,1,0,1,1,2,4,0,0,1,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Guerreiro.java,Mago,Mago/0,true,20,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,atacar/1[Personagem],false,28,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,receberDano/1[int],false,21,0,4,4,0,1,2,6,0,1,1,2,0,0,0,0,0,1,2,2,3,3,0,0,0,0,12,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,estaVivo/0,false,17,0,1,1,0,2,0,3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,defender/0,false,31,0,1,1,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,"Personagem/5[java.lang.String,int,int,int,int]",true,9,0,0,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\Personagem.java,Personagem,habilidadeEspecial/1[Personagem],false,29,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\Gemini\JogoRPG.java,JogoRPG,main/1[java.lang.String[]],false,6,3,6,0,6,12,8,41,0,7,1,8,0,0,1,4,0,2,13,9,8,6,3,0,0,0,36,9,0,false

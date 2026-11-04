@@ -1,0 +1,11 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Guerreiro,Guerreiro/0,true,39,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Guerreiro,habilidadeEspecial/1[Personagem],false,44,1,0,0,0,2,1,6,0,1,1,1,0,0,0,0,0,1,2,3,3,3,1,0,0,0,12,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Mago,habilidadeEspecial/1[Personagem],false,58,1,0,0,0,2,1,7,0,1,1,1,0,0,0,0,0,0,2,4,4,3,1,0,0,0,15,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Mago,Mago/0,true,53,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,habilidadeEspecial/1[Personagem],false,19,1,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,atacar/1[Personagem],false,21,1,0,0,0,2,1,6,0,1,1,1,0,0,0,0,0,0,2,2,3,2,1,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,defender/0,false,28,0,0,0,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,estaVivo/0,false,33,0,1,1,0,2,0,3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,"Personagem/5[java.lang.String,int,int,int,int]",true,11,0,0,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\EstudoPiloto\RPG\GitHubCopilot\RPGTurnBased.java,RPGTurnBased,main/1[java.lang.String[]],false,68,3,3,0,3,12,5,50,0,7,1,5,0,0,1,1,0,0,8,9,9,4,2,0,0,0,24,9,0,false

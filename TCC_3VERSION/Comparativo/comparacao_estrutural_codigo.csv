@@ -1,0 +1,346 @@
+Sistema;IAG;Arquivo;Status;V1_Linhas;V3_Linhas;Diff_Linhas;V1_Codigo;V3_Codigo;Diff_Codigo;V1_Classes;V3_Classes;Diff_Classes;V1_Metodos;V3_Metodos;Diff_Metodos
+BANCO;AWSCodeWhisperer;Banco.java;Apenas na V1;27;0;-27;22;0;-22;1;0;-1;3;0;-3
+BANCO;AWSCodeWhisperer;ContaPoupanca.java;Modificado;36;26;-10;29;20;-9;1;1;0;5;4;-1
+BANCO;AWSCodeWhisperer;Conta.java;Modificado;33;27;-6;26;21;-5;1;1;0;5;4;-1
+BANCO;AWSCodeWhisperer;Main.java;Modificado;119;121;2;105;107;2;1;1;0;1;1;0
+BANCO;AWSCodeWhisperer;ContaCorrente.java;Modificado;19;18;-1;15;14;-1;1;1;0;2;2;0
+BANCO;ChatGpt;Banco.java;Apenas na V3;0;26;26;0;22;22;0;1;1;0;3;3
+BANCO;ChatGpt;Cliente.java;Apenas na V3;0;17;17;0;14;14;0;1;1;0;2;2
+BANCO;ChatGpt;ContaPoupanca.java;Apenas na V3;0;24;24;0;20;20;0;1;1;0;3;3
+BANCO;ChatGpt;Conta.java;Apenas na V3;0;31;31;0;26;26;0;1;1;0;4;4
+BANCO;ChatGpt;Main.java;Modificado;238;115;-123;193;93;-100;6;1;-5;15;1;-14
+BANCO;ChatGpt;ContaCorrente.java;Apenas na V3;0;14;14;0;12;12;0;1;1;0;1;1
+BANCO;ClaudeSonnet;Banco.java;Apenas na V3;0;79;79;0;69;69;0;1;1;0;8;8
+BANCO;ClaudeSonnet;ContaPoupanca.java;Modificado;113;69;-44;97;59;-38;1;1;0;8;6;-2
+BANCO;ClaudeSonnet;Conta.java;Modificado;96;51;-45;81;44;-37;1;1;0;9;6;-3
+BANCO;ClaudeSonnet;Main.java;Modificado;9;220;211;7;197;190;1;1;0;1;1;0
+BANCO;ClaudeSonnet;BankService.java;Apenas na V1;42;0;-42;33;0;-33;1;0;-1;5;0;-5
+BANCO;ClaudeSonnet;ContaCorrente.java;Modificado;67;54;-13;58;47;-11;1;1;0;5;5;0
+BANCO;ClaudeSonnet;Cliente.java;Apenas na V1;26;0;-26;20;0;-20;1;0;-1;5;0;-5
+BANCO;ClaudeSonnet;BankingUI.java;Apenas na V1;317;0;-317;257;0;-257;1;0;-1;12;0;-12
+BANCO;DeepSeek;Banco.java;Apenas na V1;245;0;-245;212;0;-212;1;0;-1;15;0;-15
+BANCO;DeepSeek;Cliente.java;Apenas na V1;28;0;-28;23;0;-23;1;0;-1;4;0;-4
+BANCO;DeepSeek;ContaPoupanca.java;Apenas na V1;52;0;-52;43;0;-43;1;0;-1;6;0;-6
+BANCO;DeepSeek;Conta.java;Apenas na V1;47;0;-47;39;0;-39;1;0;-1;6;0;-6
+BANCO;DeepSeek;ContaCorrente.java;Apenas na V1;24;0;-24;21;0;-21;1;0;-1;2;0;-2
+BANCO;DeepSeek;SistemaBancario.java;Apenas na V3;0;459;459;0;390;390;0;6;6;0;39;39
+BANCO;Gemini;ContaPoupanca.java;Modificado;19;17;-2;16;14;-2;1;1;0;2;2;0
+BANCO;Gemini;Conta.java;Modificado;32;30;-2;26;26;0;1;1;0;4;4;0
+BANCO;Gemini;ContaCorrente.java;Modificado;17;17;0;15;15;0;1;1;0;2;2;0
+BANCO;Gemini;SistemaBancario.java;Modificado;81;81;0;71;72;1;1;1;0;2;1;-1
+BANCO;GeminiPlus;ContaBancaria.java;Apenas na V1;38;0;-38;33;0;-33;1;0;-1;6;0;-6
+BANCO;GeminiPlus;ContaPoupanca.java;Modificado;24;31;7;19;24;5;1;1;0;3;3;0
+BANCO;GeminiPlus;Conta.java;Apenas na V3;0;40;40;0;35;35;0;1;1;0;4;4
+BANCO;GeminiPlus;ContaCorrente.java;Modificado;17;18;1;15;15;0;1;1;0;1;1;0
+BANCO;GeminiPlus;Cliente.java;Modificado;12;17;5;10;14;4;1;1;0;2;2;0
+BANCO;GeminiPlus;SistemaBancario.java;Modificado;68;42;-26;47;26;-21;1;1;0;4;1;-3
+BANCO;GitHubCopilot;Banco.java;Apenas na V1;123;0;-123;97;0;-97;4;0;-4;12;0;-12
+BANCO;GitHubCopilot;SistemaBancario.java;Apenas na V3;0;124;124;0;97;97;0;4;4;0;12;12
+BIBLIOTECA;AWSCodeWhisperer;Livro.java;Apenas na V1;25;0;-25;21;0;-21;1;0;-1;6;0;-6
+BIBLIOTECA;AWSCodeWhisperer;User.java;Apenas na V3;0;21;21;0;17;17;0;1;1;0;4;4
+BIBLIOTECA;AWSCodeWhisperer;Main.java;Modificado;71;69;-2;62;60;-2;1;1;0;6;6;0
+BIBLIOTECA;AWSCodeWhisperer;Usuario.java;Apenas na V1;18;0;-18;14;0;-14;1;0;-1;3;0;-3
+BIBLIOTECA;AWSCodeWhisperer;Loan.java;Apenas na V3;0;39;39;0;32;32;0;1;1;0;5;5
+BIBLIOTECA;AWSCodeWhisperer;Book.java;Apenas na V3;0;25;25;0;21;21;0;1;1;0;6;6
+BIBLIOTECA;AWSCodeWhisperer;Library.java;Apenas na V3;0;96;96;0;77;77;0;1;1;0;10;10
+BIBLIOTECA;AWSCodeWhisperer;Emprestimo.java;Apenas na V1;38;0;-38;31;0;-31;1;0;-1;6;0;-6
+BIBLIOTECA;AWSCodeWhisperer;Biblioteca.java;Apenas na V1;64;0;-64;47;0;-47;1;0;-1;8;0;-8
+BIBLIOTECA;ChatGpt;Livro.java;Apenas na V3;0;34;34;0;28;28;0;1;1;0;5;5
+BIBLIOTECA;ChatGpt;SistemaBiblioteca.java;Apenas na V1;169;0;-169;120;0;-120;5;0;-5;19;0;-19
+BIBLIOTECA;ChatGpt;Main.java;Apenas na V3;0;25;25;0;12;12;0;1;1;0;1;1
+BIBLIOTECA;ChatGpt;BibliotecaService.java;Apenas na V3;0;78;78;0;57;57;0;1;1;0;6;6
+BIBLIOTECA;ChatGpt;Usuario.java;Apenas na V3;0;18;18;0;14;14;0;1;1;0;2;2
+BIBLIOTECA;ChatGpt;Emprestimo.java;Apenas na V3;0;49;49;0;39;39;0;1;1;0;5;5
+BIBLIOTECA;ClaudeSonnet;Livro.java;Modificado;42;34;-8;36;29;-7;1;1;0;8;8;0
+BIBLIOTECA;ClaudeSonnet;UsuarioService.java;Apenas na V1;34;0;-34;28;0;-28;1;0;-1;4;0;-4
+BIBLIOTECA;ClaudeSonnet;Main.java;Modificado;7;326;319;6;275;269;1;1;0;1;21;20
+BIBLIOTECA;ClaudeSonnet;Usuario.java;Modificado;30;29;-1;26;24;-2;1;1;0;5;6;1
+BIBLIOTECA;ClaudeSonnet;Tela.java;Apenas na V3;0;146;146;0;129;129;0;1;1;0;14;14
+BIBLIOTECA;ClaudeSonnet;EmprestimoService.java;Apenas na V1;64;0;-64;54;0;-54;1;0;-1;6;0;-6
+BIBLIOTECA;ClaudeSonnet;LivroService.java;Apenas na V1;37;0;-37;30;0;-30;1;0;-1;5;0;-5
+BIBLIOTECA;ClaudeSonnet;Emprestimo.java;Modificado;92;71;-21;79;61;-18;1;1;0;12;12;0
+BIBLIOTECA;ClaudeSonnet;MenuPrincipal.java;Apenas na V1;316;0;-316;255;0;-255;1;0;-1;27;0;-27
+BIBLIOTECA;ClaudeSonnet;Biblioteca.java;Apenas na V3;0;233;233;0;185;185;0;1;1;0;18;18
+BIBLIOTECA;DeepSeek;Livro.java;Modificado;58;48;-10;46;43;-3;1;1;0;17;18;1
+BIBLIOTECA;DeepSeek;Main.java;Modificado;144;6;-138;127;6;-121;1;1;0;9;1;-8
+BIBLIOTECA;DeepSeek;Usuario.java;Modificado;59;47;-12;46;40;-6;1;1;0;16;13;-3
+BIBLIOTECA;DeepSeek;Emprestimo.java;Modificado;85;52;-33;69;44;-25;1;1;0;19;12;-7
+BIBLIOTECA;DeepSeek;Biblioteca.java;Modificado;232;322;90;193;262;69;1;1;0;14;12;-2
+BIBLIOTECA;Gemini;Livro.java;Apenas na V1;24;0;-24;20;0;-20;1;0;-1;5;0;-5
+BIBLIOTECA;Gemini;Main.java;Modificado;19;157;138;11;118;107;1;5;4;1;15;14
+BIBLIOTECA;Gemini;Emprestimo.java;Apenas na V1;29;0;-29;25;0;-25;1;0;-1;2;0;-2
+BIBLIOTECA;Gemini;Usuario.java;Apenas na V1;12;0;-12;10;0;-10;1;0;-1;2;0;-2
+BIBLIOTECA;Gemini;Biblioteca.java;Apenas na V1;68;0;-68;56;0;-56;1;0;-1;5;0;-5
+BIBLIOTECA;GeminiPlus;UsuarioJaCadastradoException.java;Apenas na V1;11;0;-11;9;0;-9;3;0;-3;0;0;0
+BIBLIOTECA;GeminiPlus;Livro.java;Apenas na V1;26;0;-26;22;0;-22;1;0;-1;5;0;-5
+BIBLIOTECA;GeminiPlus;Main.java;Modificado;56;218;162;40;160;120;1;5;4;1;18;17
+BIBLIOTECA;GeminiPlus;BibliotecaService.java;Apenas na V1;90;0;-90;66;0;-66;1;0;-1;7;0;-7
+BIBLIOTECA;GeminiPlus;Usuario.java;Apenas na V1;29;0;-29;24;0;-24;1;0;-1;4;0;-4
+BIBLIOTECA;GeminiPlus;Emprestimo.java;Apenas na V1;39;0;-39;33;0;-33;1;0;-1;6;0;-6
+BIBLIOTECA;GitHubCopilot;SistemaBiblioteca.java;Modificado;160;157;-3;129;121;-8;5;5;0;17;17;0
+ESTACIONAMENTO;AWSCodeWhisperer;Veiculo.java;Modificado;18;18;0;14;14;0;1;1;0;3;3;0
+ESTACIONAMENTO;AWSCodeWhisperer;Estacionamento.java;Modificado;48;44;-4;42;38;-4;1;1;0;4;4;0
+ESTACIONAMENTO;AWSCodeWhisperer;Main.java;Modificado;53;53;0;48;48;0;1;1;0;1;1;0
+ESTACIONAMENTO;ChatGpt;Veiculo.java;Modificado;24;22;-2;18;18;0;1;1;0;3;3;0
+ESTACIONAMENTO;ChatGpt;Estacionamento.java;Modificado;63;56;-7;47;45;-2;1;1;0;4;4;0
+ESTACIONAMENTO;ChatGpt;Main.java;Modificado;63;65;2;49;49;0;1;1;0;1;1;0
+ESTACIONAMENTO;ClaudeSonnet;Veiculo.java;Modificado;24;31;7;20;25;5;1;1;0;5;5;0
+ESTACIONAMENTO;ClaudeSonnet;Main.java;Apenas na V3;0;209;209;0;161;161;0;1;1;0;14;14
+ESTACIONAMENTO;ClaudeSonnet;Vaga.java;Modificado;44;34;-10;38;28;-10;1;1;0;6;6;0
+ESTACIONAMENTO;ClaudeSonnet;Estacionamento.java;Modificado;122;158;36;99;119;20;1;1;0;11;11;0
+ESTACIONAMENTO;ClaudeSonnet;Sistema.java;Apenas na V1;452;0;-452;374;0;-374;1;0;-1;1;0;-1
+ESTACIONAMENTO;DeepSeek;Veiculo.java;Apenas na V1;62;0;-62;50;0;-50;1;0;-1;8;0;-8
+ESTACIONAMENTO;DeepSeek;Estacionamento.java;Apenas na V1;147;0;-147;121;0;-121;1;0;-1;11;0;-11
+ESTACIONAMENTO;DeepSeek;SistemaEstacionamento.java;Modificado;183;324;141;155;267;112;1;3;2;8;25;17
+ESTACIONAMENTO;Gemini;Veiculo.java;Modificado;17;17;0;14;14;0;1;1;0;3;3;0
+ESTACIONAMENTO;Gemini;Estacionamento.java;Modificado;61;54;-7;50;46;-4;1;1;0;5;5;0
+ESTACIONAMENTO;Gemini;Main.java;Modificado;43;53;10;38;49;11;1;1;0;1;1;0
+ESTACIONAMENTO;GeminiPlus;Veiculo.java;Apenas na V1;13;0;-13;10;0;-10;1;0;-1;2;0;-2
+ESTACIONAMENTO;GeminiPlus;Estacionamento.java;Apenas na V1;70;0;-70;56;0;-56;1;0;-1;5;0;-5
+ESTACIONAMENTO;GeminiPlus;SistemaEstacionamento.java;Modificado;59;162;103;53;130;77;1;3;2;1;6;5
+ESTACIONAMENTO;GitHubCopilot;Veiculo.java;Apenas na V1;12;0;-12;9;0;-9;1;0;-1;1;0;-1
+ESTACIONAMENTO;GitHubCopilot;Estacionamento.java;Apenas na V1;50;0;-50;44;0;-44;1;0;-1;4;0;-4
+ESTACIONAMENTO;GitHubCopilot;SistemaEstacionamento.java;Modificado;54;118;64;47;102;55;1;3;2;1;7;6
+ESTOQUE;AWSCodeWhisperer;SistemaEstoque.java;Modificado;123;134;11;94;111;17;1;1;0;16;17;1
+ESTOQUE;AWSCodeWhisperer;Movimentacao.java;Modificado;36;32;-4;31;27;-4;2;2;0;1;1;0
+ESTOQUE;AWSCodeWhisperer;Produto.java;Modificado;28;28;0;24;24;0;1;1;0;8;8;0
+ESTOQUE;AWSCodeWhisperer;Main.java;Modificado;179;145;-34;156;129;-27;1;1;0;11;1;-10
+ESTOQUE;AWSCodeWhisperer;EstoqueArmazem.java;Apenas na V1;23;0;-23;19;0;-19;1;0;-1;5;0;-5
+ESTOQUE;AWSCodeWhisperer;Armazem.java;Modificado;24;24;0;20;20;0;1;1;0;6;6;0
+ESTOQUE;ChatGpt;SistemaEstoque.java;Apenas na V1;212;0;-212;159;0;-159;6;0;-6;31;0;-31
+ESTOQUE;ChatGpt;Movimentacao.java;Apenas na V3;0;22;22;0;19;19;0;1;1;0;1;1
+ESTOQUE;ChatGpt;EstoqueService.java;Apenas na V3;0;39;39;0;33;33;0;1;1;0;3;3
+ESTOQUE;ChatGpt;Main.java;Apenas na V3;0;94;94;0;78;78;0;1;1;0;1;1
+ESTOQUE;ChatGpt;Produto.java;Apenas na V3;0;28;28;0;23;23;0;1;1;0;8;8
+ESTOQUE;ChatGpt;ProdutoRepository.java;Apenas na V3;0;25;25;0;19;19;0;1;1;0;4;4
+ESTOQUE;ChatGpt;ArmazemRepository.java;Apenas na V3;0;24;24;0;19;19;0;1;1;0;4;4
+ESTOQUE;ChatGpt;Armazem.java;Apenas na V3;0;43;43;0;34;34;0;1;1;0;8;8
+ESTOQUE;ClaudeSonnet;Movimentacao.java;Apenas na V3;0;56;56;0;47;47;0;2;2;0;1;1
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\service\EstoqueService.java;Apenas na V1;174;0;-174;132;0;-132;1;0;-1;21;0;-21
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\model\Produto.java;Apenas na V1;29;0;-29;24;0;-24;1;0;-1;8;0;-8
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\util\Leitor.java;Apenas na V1;77;0;-77;67;0;-67;1;0;-1;7;0;-7
+ESTOQUE;ClaudeSonnet;Main.java;Apenas na V3;0;470;470;0;390;390;0;1;1;0;1;1
+ESTOQUE;ClaudeSonnet;Produto.java;Apenas na V3;0;29;29;0;24;24;0;1;1;0;8;8
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\util\Console.java;Apenas na V1;113;0;-113;93;0;-93;1;0;-1;15;0;-15
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\repository\ArmazemRepository.java;Apenas na V1;47;0;-47;37;0;-37;1;0;-1;7;0;-7
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\ui\ProdutoUI.java;Apenas na V1;162;0;-162;149;0;-149;1;0;-1;7;0;-7
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\repository\MovimentacaoRepository.java;Apenas na V1;43;0;-43;35;0;-35;1;0;-1;5;0;-5
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\ui\MovimentacaoUI.java;Apenas na V1;231;0;-231;206;0;-206;1;0;-1;12;0;-12
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\model\Armazem.java;Apenas na V1;55;0;-55;45;0;-45;1;0;-1;10;0;-10
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\repository\ProdutoRepository.java;Apenas na V1;41;0;-41;32;0;-32;1;0;-1;6;0;-6
+ESTOQUE;ClaudeSonnet;EstoqueItem.java;Apenas na V3;0;20;20;0;16;16;0;1;1;0;4;4
+ESTOQUE;ClaudeSonnet;Armazem.java;Apenas na V3;0;54;54;0;45;45;0;1;1;0;10;10
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\model\Movimentacao.java;Apenas na V1;52;0;-52;43;0;-43;2;0;-2;10;0;-10
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\ui\ArmazemUI.java;Apenas na V1;172;0;-172;158;0;-158;1;0;-1;7;0;-7
+ESTOQUE;ClaudeSonnet;src\main\java\estoque\Main.java;Apenas na V1;79;0;-79;65;0;-65;1;0;-1;3;0;-3
+ESTOQUE;DeepSeek;SistemaEstoque.java;Apenas na V1;220;0;-220;175;0;-175;1;0;-1;16;0;-16
+ESTOQUE;DeepSeek;Movimentacao.java;Modificado;70;67;-3;62;58;-4;2;1;-1;8;6;-2
+ESTOQUE;DeepSeek;Produto.java;Modificado;55;41;-14;43;31;-12;1;1;0;13;11;-2
+ESTOQUE;DeepSeek;Main.java;Modificado;271;6;-265;239;6;-233;1;1;0;19;1;-18
+ESTOQUE;DeepSeek;EstoqueService.java;Apenas na V3;0;173;173;0;140;140;0;1;1;0;8;8
+ESTOQUE;DeepSeek;SistemaController.java;Apenas na V3;0;287;287;0;245;245;0;1;1;0;16;16
+ESTOQUE;DeepSeek;Armazem.java;Modificado;105;54;-51;91;41;-50;1;1;0;16;12;-4
+ESTOQUE;DeepSeek;ArmazemService.java;Apenas na V3;0;79;79;0;69;69;0;1;1;0;8;8
+ESTOQUE;Gemini;SistemaEstoque.java;Apenas na V1;164;0;-164;140;0;-140;1;0;-1;11;0;-11
+ESTOQUE;Gemini;EstoqueManager.java;Apenas na V3;0;77;77;0;63;63;0;1;1;0;7;7
+ESTOQUE;Gemini;Produto.java;Modificado;52;26;-26;42;22;-20;2;1;-1;12;7;-5
+ESTOQUE;Gemini;Armazem.java;Apenas na V3;0;40;40;0;31;31;0;1;1;0;9;9
+ESTOQUE;Gemini;Main.java;Apenas na V3;0;27;27;0;16;16;0;1;1;0;1;1
+ESTOQUE;GeminiPlus;SistemaEstoque.java;Apenas na V1;253;0;-253;218;0;-218;1;0;-1;17;0;-17
+ESTOQUE;GeminiPlus;Produto.java;Modificado;31;42;11;26;33;7;1;3;2;8;8;0
+ESTOQUE;GeminiPlus;Armazem.java;Modificado;48;48;0;39;38;-1;1;1;0;9;8;-1
+ESTOQUE;GeminiPlus;GerenciadorEstoque.java;Apenas na V3;0;115;115;0;86;86;0;1;1;0;13;13
+ESTOQUE;GeminiPlus;Main.java;Apenas na V3;0;54;54;0;28;28;0;1;1;0;1;1
+ESTOQUE;GitHubCopilot;Movimentacao.java;Modificado;24;29;5;20;25;5;1;1;0;1;1;0
+ESTOQUE;GitHubCopilot;Produto.java;Modificado;32;32;0;28;28;0;1;1;0;10;10;0
+ESTOQUE;GitHubCopilot;Main.java;Modificado;22;56;34;14;52;38;1;1;0;1;1;0
+ESTOQUE;GitHubCopilot;ProdutoService.java;Apenas na V1;32;0;-32;26;0;-26;1;0;-1;4;0;-4
+ESTOQUE;GitHubCopilot;Armazem.java;Modificado;23;23;0;19;19;0;1;1;0;6;6;0
+ESTOQUE;GitHubCopilot;ArmazemService.java;Modificado;30;33;3;24;27;3;1;1;0;4;4;0
+FINANCAS;AWSCodeWhisperer;GerenciadorFinancas.java;Apenas na V1;79;0;-79;62;0;-62;1;0;-1;9;0;-9
+FINANCAS;AWSCodeWhisperer;FinancasService.java;Apenas na V3;0;63;63;0;50;50;0;1;1;0;7;7
+FINANCAS;AWSCodeWhisperer;Transacao.java;Modificado;40;40;0;33;33;0;1;1;0;11;11;0
+FINANCAS;AWSCodeWhisperer;Main.java;Modificado;128;89;-39;115;80;-35;1;1;0;9;1;-8
+FINANCAS;AWSCodeWhisperer;Categoria.java;Modificado;5;5;0;4;4;0;1;1;0;0;0;0
+FINANCAS;ChatGpt;Relatorio.java;Apenas na V1;16;0;-16;11;0;-11;1;0;-1;1;0;-1
+FINANCAS;ChatGpt;FinancasService.java;Apenas na V1;71;0;-71;58;0;-58;1;0;-1;6;0;-6
+FINANCAS;ChatGpt;Transacao.java;Apenas na V1;24;0;-24;20;0;-20;1;0;-1;7;0;-7
+FINANCAS;ChatGpt;Main.java;Modificado;69;194;125;52;155;103;1;5;4;1;16;15
+FINANCAS;ChatGpt;TransacaoRepository.java;Apenas na V1;31;0;-31;24;0;-24;1;0;-1;5;0;-5
+FINANCAS;ChatGpt;Despesa.java;Apenas na V1;18;0;-18;15;0;-15;1;0;-1;1;0;-1
+FINANCAS;ChatGpt;Categoria.java;Apenas na V1;9;0;-9;9;0;-9;1;0;-1;0;0;0
+FINANCAS;ChatGpt;Receita.java;Apenas na V1;19;0;-19;15;0;-15;1;0;-1;1;0;-1
+FINANCAS;ClaudeSonnet;Relatorio.java;Apenas na V3;0;215;215;0;192;192;0;1;1;0;6;6
+FINANCAS;ClaudeSonnet;GerenciadorFinancas.java;Apenas na V3;0;148;148;0;116;116;0;1;1;0;19;19
+FINANCAS;ClaudeSonnet;Transacao.java;Apenas na V3;0;41;41;0;33;33;0;1;1;0;10;10
+FINANCAS;ClaudeSonnet;Main.java;Apenas na V3;0;368;368;0;313;313;0;1;1;0;15;15
+FINANCAS;ClaudeSonnet;Despesa.java;Apenas na V3;0;14;14;0;10;10;0;1;1;0;1;1
+FINANCAS;ClaudeSonnet;Utils.java;Apenas na V3;0;141;141;0;123;123;0;1;1;0;15;15
+FINANCAS;ClaudeSonnet;Categoria.java;Apenas na V3;0;36;36;0;28;28;0;1;1;0;2;2
+FINANCAS;ClaudeSonnet;Receita.java;Apenas na V3;0;14;14;0;10;10;0;1;1;0;1;1
+FINANCAS;DeepSeek;SistemaFinancasPessoais.java;Apenas na V3;0;491;491;0;413;413;0;5;5;0;35;35
+FINANCAS;DeepSeek;Receita.java;Apenas na V1;10;0;-10;9;0;-9;1;0;-1;1;0;-1
+FINANCAS;DeepSeek;GerenciadorFinanceiro.java;Apenas na V1;386;0;-386;313;0;-313;1;0;-1;20;0;-20
+FINANCAS;DeepSeek;Transacao.java;Apenas na V1;34;0;-34;29;0;-29;1;0;-1;8;0;-8
+FINANCAS;DeepSeek;Main.java;Apenas na V1;86;0;-86;80;0;-80;1;0;-1;3;0;-3
+FINANCAS;DeepSeek;Despesa.java;Apenas na V1;10;0;-10;9;0;-9;1;0;-1;1;0;-1
+FINANCAS;Gemini;GerenciadorFinanceiro.java;Modificado;100;43;-57;85;36;-49;1;1;0;7;6;-1
+FINANCAS;Gemini;Transacao.java;Modificado;45;35;-10;37;29;-8;2;1;-1;10;9;-1
+FINANCAS;Gemini;Main.java;Modificado;91;63;-28;73;60;-13;1;1;0;4;1;-3
+FINANCAS;GeminiPlus;Transaction.java;Apenas na V1;40;0;-40;35;0;-35;1;0;-1;12;0;-12
+FINANCAS;GeminiPlus;TipoTransacao.java;Apenas na V3;0;4;4;0;4;4;0;1;1;0;0;0
+FINANCAS;GeminiPlus;GerenciadorFinanceiro.java;Apenas na V3;0;83;83;0;62;62;0;1;1;0;7;7
+FINANCAS;GeminiPlus;Transacao.java;Apenas na V3;0;43;43;0;36;36;0;1;1;0;9;9
+FINANCAS;GeminiPlus;Main.java;Modificado;34;31;-3;21;20;-1;1;1;0;1;1;0
+FINANCAS;GeminiPlus;FinanceService.java;Apenas na V1;112;0;-112;86;0;-86;1;0;-1;7;0;-7
+FINANCAS;GeminiPlus;TransactionType.java;Apenas na V1;4;0;-4;4;0;-4;1;0;-1;0;0;0
+FINANCAS;GitHubCopilot;Main.java;Modificado;134;161;27;99;130;31;5;5;0;18;18;0
+GERENCIADORPROJETOS;AWSCodeWhisperer;ListService.java;Apenas na V1;26;0;-26;19;0;-19;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;AWSCodeWhisperer;Board.java;Modificado;29;40;11;24;32;8;1;1;0;7;10;3
+GERENCIADORPROJETOS;AWSCodeWhisperer;Menu.java;Apenas na V1;170;0;-170;150;0;-150;1;0;-1;18;0;-18
+GERENCIADORPROJETOS;AWSCodeWhisperer;Main.java;Modificado;6;161;155;5;149;144;1;1;0;1;1;0
+GERENCIADORPROJETOS;AWSCodeWhisperer;BoardList.java;Apenas na V1;25;0;-25;20;0;-20;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;AWSCodeWhisperer;Card.java;Modificado;28;30;2;24;25;1;1;1;0;8;8;0
+GERENCIADORPROJETOS;AWSCodeWhisperer;BoardService.java;Apenas na V1;32;0;-32;25;0;-25;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;AWSCodeWhisperer;TaskList.java;Apenas na V3;0;36;36;0;28;28;0;1;1;0;8;8
+GERENCIADORPROJETOS;AWSCodeWhisperer;CardService.java;Apenas na V1;42;0;-42;34;0;-34;1;0;-1;6;0;-6
+GERENCIADORPROJETOS;AWSCodeWhisperer;ProjectManager.java;Apenas na V3;0;77;77;0;60;60;0;1;1;0;12;12
+GERENCIADORPROJETOS;ChatGpt;TaskList.java;Apenas na V3;0;29;29;0;22;22;0;1;1;0;6;6
+GERENCIADORPROJETOS;ChatGpt;Board.java;Apenas na V3;0;34;34;0;26;26;0;1;1;0;8;8
+GERENCIADORPROJETOS;ChatGpt;Main.java;Modificado;182;116;-66;138;92;-46;5;1;-4;34;1;-33
+GERENCIADORPROJETOS;ChatGpt;Card.java;Apenas na V3;0;28;28;0;21;21;0;1;1;0;7;7
+GERENCIADORPROJETOS;ChatGpt;BoardService.java;Apenas na V3;0;43;43;0;31;31;0;1;1;0;8;8
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\model\Card.java;Apenas na V1;83;0;-83;68;0;-68;2;0;-2;16;0;-16
+GERENCIADORPROJETOS;ClaudeSonnet;Board.java;Apenas na V3;0;49;49;0;39;39;0;1;1;0;11;11
+GERENCIADORPROJETOS;ClaudeSonnet;BoardManager.java;Apenas na V3;0;117;117;0;95;95;0;1;1;0;14;14
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\service\ProjectService.java;Apenas na V1;154;0;-154;130;0;-130;1;0;-1;14;0;-14
+GERENCIADORPROJETOS;ClaudeSonnet;Main.java;Apenas na V3;0;323;323;0;283;283;0;1;1;0;1;1
+GERENCIADORPROJETOS;ClaudeSonnet;Card.java;Apenas na V3;0;90;90;0;77;77;0;1;1;0;13;13
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\repository\ProjectRepository.java;Apenas na V1;83;0;-83;65;0;-65;1;0;-1;10;0;-10
+GERENCIADORPROJETOS;ClaudeSonnet;TaskList.java;Apenas na V3;0;58;58;0;47;47;0;1;1;0;10;10
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\Main.java;Apenas na V1;11;0;-11;8;0;-8;1;0;-1;1;0;-1
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\ui\TerminalRenderer.java;Apenas na V1;237;0;-237;194;0;-194;1;0;-1;20;0;-20
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\model\BoardList.java;Apenas na V1;57;0;-57;47;0;-47;1;0;-1;11;0;-11
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\model\Board.java;Apenas na V1;66;0;-66;54;0;-54;1;0;-1;13;0;-13
+GERENCIADORPROJETOS;ClaudeSonnet;src\main\java\com\projectmanager\ui\MainCLI.java;Apenas na V1;468;0;-468;413;0;-413;1;0;-1;25;0;-25
+GERENCIADORPROJETOS;DeepSeek;Lista.java;Modificado;92;43;-49;74;34;-40;1;1;0;13;7;-6
+GERENCIADORPROJETOS;DeepSeek;Main.java;Modificado;6;50;44;6;46;40;1;1;0;1;1;0
+GERENCIADORPROJETOS;DeepSeek;Cartao.java;Modificado;62;28;-34;49;23;-26;1;1;0;9;7;-2
+GERENCIADORPROJETOS;DeepSeek;MenuUI.java;Apenas na V1;419;0;-419;356;0;-356;1;0;-1;22;0;-22
+GERENCIADORPROJETOS;DeepSeek;Quadro.java;Modificado;97;47;-50;79;38;-41;1;1;0;12;9;-3
+GERENCIADORPROJETOS;DeepSeek;GerenciadorService.java;Modificado;235;258;23;212;226;14;1;1;0;16;18;2
+GERENCIADORPROJETOS;DeepSeek;PersistenciaService.java;Apenas na V3;0;27;27;0;24;24;0;1;1;0;2;2
+GERENCIADORPROJETOS;Gemini;Lista.java;Apenas na V3;0;12;12;0;10;10;0;1;1;0;0;0
+GERENCIADORPROJETOS;Gemini;Board.java;Apenas na V1;34;0;-34;27;0;-27;1;0;-1;6;0;-6
+GERENCIADORPROJETOS;Gemini;Main.java;Apenas na V3;0;41;41;0;28;28;0;1;1;0;2;2
+GERENCIADORPROJETOS;Gemini;Cartao.java;Apenas na V3;0;24;24;0;17;17;0;1;1;0;1;1
+GERENCIADORPROJETOS;Gemini;Card.java;Apenas na V1;24;0;-24;19;0;-19;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;Gemini;Quadro.java;Apenas na V3;0;14;14;0;12;12;0;1;1;0;0;0
+GERENCIADORPROJETOS;Gemini;ProjectList.java;Apenas na V1;26;0;-26;21;0;-21;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;Gemini;GerenciadorProjetos.java;Apenas na V3;0;42;42;0;27;27;0;2;2;0;8;8
+GERENCIADORPROJETOS;Gemini;ProjectManagerApp.java;Apenas na V1;93;0;-93;82;0;-82;1;0;-1;5;0;-5
+GERENCIADORPROJETOS;GeminiPlus;Board.java;Apenas na V1;20;0;-20;15;0;-15;1;0;-1;0;0;0
+GERENCIADORPROJETOS;GeminiPlus;Main.java;Apenas na V3;0;279;279;0;223;223;0;5;5;0;38;38
+GERENCIADORPROJETOS;GeminiPlus;Card.java;Apenas na V1;20;0;-20;17;0;-17;1;0;-1;0;0;0
+GERENCIADORPROJETOS;GeminiPlus;BoardService.java;Apenas na V1;30;0;-30;24;0;-24;1;0;-1;4;0;-4
+GERENCIADORPROJETOS;GeminiPlus;CardList.java;Apenas na V1;24;0;-24;17;0;-17;1;0;-1;0;0;0
+GERENCIADORPROJETOS;GeminiPlus;CardListService.java;Apenas na V1;33;0;-33;27;0;-27;1;0;-1;4;0;-4
+GERENCIADORPROJETOS;GeminiPlus;CardService.java;Apenas na V1;60;0;-60;47;0;-47;2;0;-2;5;0;-5
+GERENCIADORPROJETOS;GeminiPlus;BoardRepository.java;Apenas na V1;8;0;-8;6;0;-6;2;0;-2;0;0;0
+GERENCIADORPROJETOS;GeminiPlus;CardListRepository.java;Apenas na V1;6;0;-6;5;0;-5;1;0;-1;0;0;0
+GERENCIADORPROJETOS;GitHubCopilot;Main.java;Modificado;138;132;-6;99;95;-4;5;5;0;29;26;-3
+RESTAURANTE;AWSCodeWhisperer;FoodItem.java;Apenas na V1;23;0;-23;19;0;-19;1;0;-1;5;0;-5
+RESTAURANTE;AWSCodeWhisperer;OrderItem.java;Apenas na V1;19;0;-19;15;0;-15;1;0;-1;4;0;-4
+RESTAURANTE;AWSCodeWhisperer;Pagamento.java;Apenas na V3;0;30;30;0;25;25;0;1;1;0;1;1
+RESTAURANTE;AWSCodeWhisperer;Order.java;Apenas na V1;54;0;-54;46;0;-46;1;0;-1;9;0;-9
+RESTAURANTE;AWSCodeWhisperer;Main.java;Modificado;128;71;-57;114;63;-51;1;1;0;1;1;0
+RESTAURANTE;AWSCodeWhisperer;PaymentService.java;Apenas na V1;16;0;-16;14;0;-14;1;0;-1;1;0;-1
+RESTAURANTE;AWSCodeWhisperer;MenuService.java;Apenas na V1;27;0;-27;21;0;-21;1;0;-1;4;0;-4
+RESTAURANTE;AWSCodeWhisperer;ItemPedido.java;Apenas na V3;0;19;19;0;15;15;0;1;1;0;4;4
+RESTAURANTE;AWSCodeWhisperer;Alimento.java;Apenas na V3;0;23;23;0;19;19;0;1;1;0;5;5
+RESTAURANTE;AWSCodeWhisperer;OrderService.java;Apenas na V1;32;0;-32;26;0;-26;1;0;-1;4;0;-4
+RESTAURANTE;AWSCodeWhisperer;KitchenService.java;Apenas na V1;42;0;-42;35;0;-35;1;0;-1;4;0;-4
+RESTAURANTE;AWSCodeWhisperer;OrderStatus.java;Apenas na V1;4;0;-4;3;0;-3;1;0;-1;0;0;0
+RESTAURANTE;AWSCodeWhisperer;Restaurante.java;Apenas na V3;0;67;67;0;51;51;0;1;1;0;10;10
+RESTAURANTE;AWSCodeWhisperer;Cozinha.java;Apenas na V3;0;21;21;0;18;18;0;1;1;0;2;2
+RESTAURANTE;AWSCodeWhisperer;Pedido.java;Apenas na V3;0;39;39;0;31;31;0;2;2;0;8;8
+RESTAURANTE;ChatGpt;PedidoService.java;Apenas na V3;0;28;28;0;23;23;0;1;1;0;4;4
+RESTAURANTE;ChatGpt;OrderItem.java;Apenas na V1;16;0;-16;13;0;-13;1;0;-1;3;0;-3
+RESTAURANTE;ChatGpt;Food.java;Apenas na V1;15;0;-15;13;0;-13;1;0;-1;3;0;-3
+RESTAURANTE;ChatGpt;Main.java;Modificado;36;39;3;21;23;2;1;1;0;1;1;0
+RESTAURANTE;ChatGpt;Order.java;Apenas na V1;27;0;-27;21;0;-21;1;0;-1;6;0;-6
+RESTAURANTE;ChatGpt;PaymentService.java;Apenas na V1;21;0;-21;17;0;-17;1;0;-1;2;0;-2
+RESTAURANTE;ChatGpt;Produto.java;Apenas na V3;0;21;21;0;17;17;0;1;1;0;4;4
+RESTAURANTE;ChatGpt;Pedido.java;Apenas na V3;0;28;28;0;22;22;0;1;1;0;6;6
+RESTAURANTE;ChatGpt;ItemPedido.java;Apenas na V3;0;17;17;0;13;13;0;1;1;0;3;3
+RESTAURANTE;ChatGpt;StatusPedido.java;Apenas na V3;0;8;8;0;7;7;0;1;1;0;0;0
+RESTAURANTE;ChatGpt;OrderService.java;Apenas na V1;29;0;-29;24;0;-24;1;0;-1;4;0;-4
+RESTAURANTE;ChatGpt;CozinhaService.java;Apenas na V3;0;17;17;0;14;14;0;1;1;0;3;3
+RESTAURANTE;ChatGpt;KitchenService.java;Apenas na V1;17;0;-17;14;0;-14;1;0;-1;3;0;-3
+RESTAURANTE;ChatGpt;ProdutoService.java;Apenas na V3;0;21;21;0;17;17;0;1;1;0;3;3
+RESTAURANTE;ChatGpt;OrderStatus.java;Apenas na V1;8;0;-8;8;0;-8;1;0;-1;0;0;0
+RESTAURANTE;ChatGpt;FoodService.java;Apenas na V1;19;0;-19;15;0;-15;1;0;-1;3;0;-3
+RESTAURANTE;ChatGpt;PagamentoService.java;Apenas na V3;0;16;16;0;13;13;0;1;1;0;1;1
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\model\Pedido.java;Apenas na V1;115;0;-115;99;0;-99;1;0;-1;26;0;-26
+RESTAURANTE;ClaudeSonnet;GerenciadorPedidos.java;Apenas na V3;0;150;150;0;134;134;0;1;1;0;10;10
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\service\CozinhaService.java;Apenas na V1;198;0;-198;172;0;-172;1;0;-1;13;0;-13
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\util\ReciboGenerator.java;Apenas na V1;101;0;-101;84;0;-84;1;0;-1;4;0;-4
+RESTAURANTE;ClaudeSonnet;Alimento.java;Apenas na V3;0;39;39;0;33;33;0;1;1;0;12;12
+RESTAURANTE;ClaudeSonnet;StatusPedido.java;Apenas na V3;0;24;24;0;19;19;0;1;1;0;2;2
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\model\StatusPedido.java;Apenas na V1;24;0;-24;18;0;-18;1;0;-1;2;0;-2
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\service\AlimentoService.java;Apenas na V1;143;0;-143;117;0;-117;1;0;-1;6;0;-6
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\util\ConsoleUI.java;Apenas na V1;130;0;-130;107;0;-107;1;0;-1;20;0;-20
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\model\Alimento.java;Apenas na V1;42;0;-42;35;0;-35;1;0;-1;12;0;-12
+RESTAURANTE;ClaudeSonnet;RestauranteApp.java;Apenas na V3;0;323;323;0;289;289;0;1;1;0;20;20
+RESTAURANTE;ClaudeSonnet;Pedido.java;Apenas na V3;0;119;119;0;102;102;0;1;1;0;16;16
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\App.java;Apenas na V1;11;0;-11;8;0;-8;1;0;-1;1;0;-1
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\model\FormaPagamento.java;Apenas na V1;20;0;-20;14;0;-14;1;0;-1;2;0;-2
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\service\PedidoService.java;Apenas na V1;355;0;-355;275;0;-275;1;0;-1;14;0;-14
+RESTAURANTE;ClaudeSonnet;Cardapio.java;Apenas na V3;0;75;75;0;62;62;0;1;1;0;8;8
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\repository\PedidoRepository.java;Apenas na V1;73;0;-73;57;0;-57;1;0;-1;11;0;-11
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\repository\AlimentoRepository.java;Apenas na V1;80;0;-80;65;0;-65;1;0;-1;10;0;-10
+RESTAURANTE;ClaudeSonnet;Main.java;Apenas na V3;0;11;11;0;9;9;0;1;1;0;1;1
+RESTAURANTE;ClaudeSonnet;ItemPedido.java;Apenas na V3;0;28;28;0;23;23;0;1;1;0;6;6
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\model\ItemPedido.java;Apenas na V1;31;0;-31;25;0;-25;1;0;-1;7;0;-7
+RESTAURANTE;ClaudeSonnet;src\main\java\restaurante\ui\MenuPrincipal.java;Apenas na V1;208;0;-208;184;0;-184;1;0;-1;7;0;-7
+RESTAURANTE;ClaudeSonnet;Cozinha.java;Apenas na V3;0;102;102;0;86;86;0;1;1;0;7;7
+RESTAURANTE;DeepSeek;Recibo.java;Apenas na V3;0;46;46;0;40;40;0;1;1;0;1;1
+RESTAURANTE;DeepSeek;AlimentoRepository.java;Apenas na V1;43;0;-43;35;0;-35;1;0;-1;6;0;-6
+RESTAURANTE;DeepSeek;Main.java;Apenas na V1;321;0;-321;268;0;-268;1;0;-1;15;0;-15
+RESTAURANTE;DeepSeek;Pedido.java;Modificado;72;70;-2;64;60;-4;1;1;0;13;14;1
+RESTAURANTE;DeepSeek;PedidoRepository.java;Apenas na V1;39;0;-39;31;0;-31;1;0;-1;6;0;-6
+RESTAURANTE;DeepSeek;ItemPedido.java;Modificado;27;155;128;22;125;103;1;4;3;6;30;24
+RESTAURANTE;DeepSeek;ReciboService.java;Apenas na V1;45;0;-45;37;0;-37;1;0;-1;1;0;-1
+RESTAURANTE;DeepSeek;Alimento.java;Modificado;28;31;3;24;26;2;1;1;0;9;9;0
+RESTAURANTE;DeepSeek;StatusPedido.java;Modificado;17;19;2;14;15;1;1;1;0;1;1;0
+RESTAURANTE;DeepSeek;RestauranteSistema.java;Apenas na V3;0;329;329;0;283;283;0;1;1;0;16;16
+RESTAURANTE;DeepSeek;CozinhaService.java;Apenas na V1;57;0;-57;47;0;-47;1;0;-1;5;0;-5
+RESTAURANTE;DeepSeek;Cozinha.java;Apenas na V3;0;95;95;0;82;82;0;1;1;0;6;6
+RESTAURANTE;DeepSeek;PagamentoService.java;Modificado;61;37;-24;49;28;-21;1;1;0;3;2;-1
+RESTAURANTE;Gemini;ItemPedido.java;Apenas na V1;18;0;-18;15;0;-15;1;0;-1;2;0;-2
+RESTAURANTE;Gemini;SistemaRestaurante.java;Apenas na V1;54;0;-54;42;0;-42;1;0;-1;7;0;-7
+RESTAURANTE;Gemini;RestauranteApp.java;Apenas na V3;0;99;99;0;87;87;0;1;1;0;6;6
+RESTAURANTE;Gemini;Produto.java;Modificado;13;17;4;10;14;4;1;1;0;2;3;1
+RESTAURANTE;Gemini;Main.java;Apenas na V1;26;0;-26;16;0;-16;1;0;-1;1;0;-1
+RESTAURANTE;Gemini;Pedido.java;Modificado;31;43;12;24;36;12;2;1;-1;6;7;1
+RESTAURANTE;GeminiPlus;SistemaRestaurante.java;Modificado;286;197;-89;240;150;-90;7;8;1;20;22;2
+RESTAURANTE;GitHubCopilot;RestauranteApp.java;Modificado;122;122;0;89;94;5;5;6;1;14;16;2
+RPG;AWSCodeWhisperer;Warrior.java;Modificado;23;17;-6;17;13;-4;1;1;0;3;2;-1
+RPG;AWSCodeWhisperer;Main.java;Modificado;95;76;-19;73;61;-12;1;1;0;1;1;0
+RPG;AWSCodeWhisperer;Mage.java;Modificado;43;44;1;34;36;2;1;1;0;5;5;0
+RPG;AWSCodeWhisperer;Character.java;Modificado;49;43;-6;40;35;-5;1;1;0;9;7;-2
+RPG;ChatGpt;RPGTurnBased.java;Apenas na V1;126;0;-126;105;0;-105;4;0;-4;5;0;-5
+RPG;ChatGpt;RPGGame.java;Apenas na V3;0;169;169;0;129;129;0;4;4;0;7;7
+RPG;ClaudeSonnet;Main.java;Modificado;225;199;-26;177;161;-16;1;1;0;12;12;0
+RPG;ClaudeSonnet;Mage.java;Modificado;71;90;19;61;75;14;1;1;0;8;5;-3
+RPG;ClaudeSonnet;Enemy.java;Modificado;95;96;1;78;82;4;1;1;0;10;7;-3
+RPG;ClaudeSonnet;Warrior.java;Modificado;56;70;14;45;57;12;1;1;0;7;4;-3
+RPG;ClaudeSonnet;Character.java;Modificado;70;74;4;59;62;3;1;1;0;10;11;1
+RPG;ClaudeSonnet;Colors.java;Apenas na V1;27;0;-27;23;0;-23;1;0;-1;2;0;-2
+RPG;DeepSeek;JogoRPG.java;Modificado;333;346;13;265;282;17;4;4;0;20;22;2
+RPG;Gemini;JogoRPG.java;Modificado;50;53;3;37;40;3;1;1;0;1;1;0
+RPG;Gemini;Guerreiro.java;Modificado;15;36;21;11;31;20;1;2;1;1;4;3
+RPG;Gemini;Mago.java;Apenas na V1;15;0;-15;12;0;-12;1;0;-1;1;0;-1
+RPG;Gemini;Personagem.java;Modificado;37;35;-2;30;29;-1;1;1;0;4;3;-1
+RPG;GeminiPlus;JogoRPG.java;Modificado;224;199;-25;163;149;-14;5;4;-1;13;11;-2
+RPG;GitHubCopilot;RPGTurnBased.java;Modificado;112;114;2;91;92;1;4;4;0;6;7;1

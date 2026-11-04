@@ -1,0 +1,12 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Guerreiro,Guerreiro/0,true,51,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Guerreiro,habilidadeEspecial/1[Personagem],false,56,1,0,0,0,2,2,9,0,1,1,2,0,0,0,0,0,1,2,3,4,3,1,0,0,0,12,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,RPGGame,main/1[java.lang.String[]],false,91,3,7,0,7,13,10,61,0,7,1,10,0,0,1,1,0,0,14,8,8,3,2,0,0,0,20,9,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,estaVivo/0,false,39,0,1,1,0,2,0,3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,resetarDefesa/0,false,43,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,habilidadeEspecial/1[Personagem],false,37,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,atacar/1[Personagem],false,21,1,1,1,0,2,2,9,0,1,1,2,0,0,0,0,0,0,3,2,4,2,1,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,"Personagem/5[java.lang.String,int,int,int,int]",true,13,0,0,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Personagem,defender/0,false,32,0,1,1,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,8,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Mago,habilidadeEspecial/1[Personagem],false,76,1,0,0,0,2,2,10,0,1,1,2,0,0,0,0,0,1,2,4,5,3,1,0,0,0,14,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\ChatGpt\RPGGame.java,Mago,Mago/0,true,71,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false

@@ -1,0 +1,24 @@
+metricas_coesao = ["lcom","tcc","lcc"]
+dados_coesao = [[68.8,0,31.3],[0,0,100],[0,0,100]]
+
+metricas_acoplamento = ["cbo","fanin","fanout","rfc","nosi"]
+dados_acoplamento = [[93.8,6.3,0],[56.3,43.8,0],[93.8,6.3,0],[37.5,56.3,6.3],[37.5,43.8,18.8]]
+
+metricas_tamanho1 = ["wmc","loc","totalMethodsQty","staticMethodsQty","publicMethodsQty","abstractMethodsQty","finalMethodsQty","synchronizedMethodsQty"]
+dados_tamanho1 = [[18.8,68.8,12.5],[37.5,56.3,6.3],[43.8,50,6.3],[81.3,12.5,6.3],[31.3,56.3,12.5],[100,0,0],[100,0,0],[100,0,0]]
+
+metricas_tamanho2 = ["totalFieldsQty","publicFieldsQty","finalFieldsQty","staticFieldsQty","synchronizedFieldsQty","anonymousClassesQty","innerClassesQty"]
+dados_tamanho2 = [[62.5,12.5,25],[93.8,0,6.3],[87.5,6.3,6.3],[87.5,6.3,6.3],[100,0,0],[100,0,0],[100,0,0]]
+
+metricas_tamanho3 = ["numbersQty","assignmentsQty","stringLiteralsQty","variablesQty","lambdasQty","uniqueWordsQty","logStatementsQty","modifiers"]
+dados_tamanho3 = [[68.8,18.8,12.5],[25,75,0],[25,31.3,43.8],[25,68.8,6.3],[93.8,6.3,0],[68.8,31.3,0],[100,0,0],[100,0,0]]
+
+metricas_tamanho4 = ["returnQty","loopQty","comparisonsQty","tryCatchQty","parenthesizedExpsQty","mathOperationsQty","maxNestedBlocksQty"]
+dados_tamanho4 = [[37.5,31.3,31.3],[100,0,0],[87.5,12.5,0],[100,0,0],[93.8,6.3,0],[62.5,25,12.5],[62.5,37.5,0]]
+
+metricas_ocultacao = ["privateMethodsQty","protectedMethodsQty","defaultMethodsQty","privateFieldsQty","protectedFieldsQty","defaultFieldsQty"]
+dados_ocultacao = [[93.8,6.3,0],[100,0,0],[100,0,0],[50,31.3,18.8],[100,0,0],[100,0,0]]
+
+metricas_heranca = ["dit","noc"]
+dados_heranca = [[100,0,0],[100,0,0]]
+

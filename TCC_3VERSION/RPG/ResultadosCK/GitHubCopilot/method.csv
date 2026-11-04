@@ -1,0 +1,12 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Guerreiro,Guerreiro/0,true,38,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Guerreiro,habilidadeEspecial/1[Personagem],false,43,1,0,0,0,1,2,5,0,1,1,2,0,0,0,0,0,1,2,2,2,3,0,0,0,0,12,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Mago,Mago/0,true,51,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Mago,habilidadeEspecial/1[Personagem],false,56,1,0,0,0,1,2,5,0,1,1,2,0,0,0,0,0,0,2,2,2,3,0,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Mago,defender/0,false,63,0,0,0,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,7,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,atacar/1[Personagem],false,23,1,0,0,0,1,2,5,0,1,1,2,0,0,0,0,0,0,2,1,2,2,0,0,0,0,8,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,defender/0,false,31,0,0,0,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,"Personagem/5[java.lang.String,int,int,int,int]",true,11,0,0,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,estaVivo/0,false,19,0,1,1,0,2,0,3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,Personagem,habilidadeEspecial/1[Personagem],false,29,1,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC_3VERSION\RPG\GitHubCopilot\RPGTurnBased.java,RPGTurnBased,main/1[java.lang.String[]],false,70,3,3,0,3,13,5,42,0,7,1,5,0,0,1,2,0,2,8,10,7,4,2,0,0,0,23,9,0,false
