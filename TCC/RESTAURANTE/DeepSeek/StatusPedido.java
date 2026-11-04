@@ -1,0 +1,17 @@
+public enum StatusPedido {
+    AGUARDANDO_CONFIRMACAO("Aguardando Confirmação"),
+    EM_PREPARO("Em Preparo"),
+    PRONTO("Pronto"),
+    ENTREGUE("Entregue"),
+    CANCELADO("Cancelado");
+    
+    private String descricao;
+    
+    StatusPedido(String descricao) {
+        this.descricao = descricao;
+    }
+    
+    public String getDescricao() {
+        return descricao;
+    }
+}

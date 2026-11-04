@@ -1,0 +1,10 @@
+file,class,method,constructor,line,cbo,cboModified,fanin,fanout,wmc,rfc,loc,returnsQty,variablesQty,parametersQty,methodsInvokedQty,methodsInvokedLocalQty,methodsInvokedIndirectLocalQty,loopQty,comparisonsQty,tryCatchQty,parenthesizedExpsQty,stringLiteralsQty,numbersQty,assignmentsQty,mathOperationsQty,maxNestedBlocksQty,anonymousClassesQty,innerClassesQty,lambdasQty,uniqueWordsQty,modifiers,logStatementsQty,hasJavaDoc
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Guerreiro,Guerreiro/0,true,39,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Guerreiro,habilidadeEspecial/1[Personagem],false,44,1,0,0,0,1,2,6,0,1,1,2,0,0,0,0,0,1,2,2,3,3,0,0,0,0,11,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Personagem,habilidadeEspecial/1[Personagem],false,35,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1025,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Personagem,atacar/1[Personagem],false,20,1,1,1,0,2,2,9,0,1,1,2,0,0,0,0,0,0,2,2,4,2,1,0,0,0,9,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Personagem,defender/0,false,30,0,1,1,0,1,1,4,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,4,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Personagem,"Personagem/5[java.lang.String,int,int,int,int]",true,12,0,0,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,6,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Mago,habilidadeEspecial/1[Personagem],false,58,1,0,0,0,1,2,7,0,1,1,2,0,0,0,0,0,1,2,3,4,3,0,0,0,0,12,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,Mago,Mago/0,true,53,0,1,1,0,1,0,3,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,1,1,0,false
+C:\Users\Samyris\Documents\CEFET\TCCII\TCC\RPG\ChatGpt\RPGTurnBased.java,RPGTurnBased,main/1[java.lang.String[]],false,68,3,5,0,5,13,7,48,0,7,1,7,0,0,1,2,0,2,8,14,9,4,2,0,0,0,23,9,0,false
